@@ -76,6 +76,7 @@ in {
   };
 
   services.sshd.enable = true;
+  services.openssh.ports = [ 2223 ];
 
   services.manilov-network.libvirt.enable = true;
 

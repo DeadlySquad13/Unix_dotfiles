@@ -61,6 +61,7 @@ in {
 
   # boot.loader.systemd-boot.enable = true; # (for UEFI systems only)
   services.sshd.enable = true;
+  services.openssh.ports = [ 2223 ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 

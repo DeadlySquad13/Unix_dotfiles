@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
 # Minimal `ss` stand-in used by the applier health probe.
+#
+# It simulates the image's own sshd listener on port 2223 by default. The
+# simulated listener port is deliberately independent of the probe's
+# MANILOV_SSHD_PORT so a test can point the probe at another port and observe a
+# miss. MANILOV_FAKE_SSHD_PORT overrides the simulated listener.
 set -euo pipefail
-printf 'LISTEN 0 4096 0.0.0.0:22 0.0.0.0:*\n'
+printf 'LISTEN 0 4096 0.0.0.0:%s 0.0.0.0:*\n' "${MANILOV_FAKE_SSHD_PORT:-2223}"

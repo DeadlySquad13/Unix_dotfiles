@@ -538,7 +538,8 @@ sshd_listening() {
   if [[ -n "$NETLINK_FIXTURE" ]]; then
     jq -e '.sshd == true' "$NETLINK_FIXTURE" >/dev/null
   else
-    ss -ltn 2>/dev/null | grep -Eq '[:.]22[[:space:]]'
+    local port="${MANILOV_SSHD_PORT:-2223}"
+    ss -ltn 2>/dev/null | grep -Eq "[:.]${port}[[:space:]]"
   fi
 }
 
@@ -818,6 +819,7 @@ record_check() {
 }
 
 probe_health() {
+  local mode="${1:-strict}"
   HEALTH_CHECKS_JSON="[]"
   HEALTH_OVERALL="pass"
   local tap
@@ -863,6 +865,8 @@ probe_health() {
 
   if sshd_listening; then
     record_check "sshd" "pass" ""
+  elif [[ "$mode" == "soft" ]]; then
+    record_check "sshd" "degraded" "sshd not listening yet (unit runs before network.target)"
   else
     record_check "sshd" "fail" "sshd is not listening"
   fi
@@ -888,6 +892,36 @@ stop_deadman() {
   esac
 }
 
+deadman_is_live() {
+  local unit="$1"
+  [[ -n "$unit" ]] || return 1
+  case "$unit" in
+    process:*)
+      local pid="${unit#process:}"
+      [[ "$pid" =~ ^[0-9]+$ ]] || return 1
+      kill -0 "$pid" >/dev/null 2>&1 || return 1
+      # A zombie cannot enforce the deadline; treat it as not live.
+      if [[ -r "/proc/$pid/stat" ]]; then
+        local state
+        state=$(awk '{print $3}' "/proc/$pid/stat" 2>/dev/null || true)
+        [[ "$state" == "Z" ]] && return 1
+      fi
+      return 0
+      ;;
+    *)
+      local candidate
+      local active_state
+      for candidate in "$unit.timer" "$unit.service"; do
+        active_state=$(systemctl show -p ActiveState --value "$candidate" 2>/dev/null || true)
+        case "$active_state" in
+          active | activating) return 0 ;;
+        esac
+      done
+      return 1
+      ;;
+  esac
+}
+
 arm_deadman() {
   local seconds="$1"
   local deadline_epoch="$2"
@@ -902,39 +936,58 @@ arm_deadman() {
   fi
 
   if [[ "$backend" != "process" ]] && command -v systemd-run >/dev/null 2>&1; then
-    if systemd-run --unit="$unit" --on-active="${seconds}s" --collect --quiet -- \
-      "$0" "${rollback_args[@]}" >/dev/null 2>&1; then
-      DEADMAN_UNIT="$unit"
-      return 0
+    # A transient unit inherits the manager environment, not this service's
+    # Environment=; pass the marker/applier variables explicitly so the
+    # rollback command can validate what it reads from the unit.
+    local -a setenv_args
+    setenv_args=(
+      "--setenv=MANILOV_IMAGE_ID=${MANILOV_IMAGE_ID}"
+      "--setenv=MANILOV_ALLOWED_SELECTORS=${MANILOV_ALLOWED_SELECTORS:-}"
+      "--setenv=MANILOV_CONFIRM_DEADLINE=${MANILOV_CONFIRM_DEADLINE:-}"
+      "--setenv=MANILOV_MAX_CONFIRM_DEADLINE=${MANILOV_MAX_CONFIRM_DEADLINE:-}"
+    )
+    if systemd-run --unit="$unit" --on-active="${seconds}s" --collect --quiet \
+      "${setenv_args[@]}" -- "$0" "${rollback_args[@]}" >/dev/null 2>&1; then
+      local waited=0
+      while [[ "$waited" -lt 20 ]]; do
+        if deadman_is_live "$unit"; then
+          DEADMAN_UNIT="$unit"
+          return 0
+        fi
+        sleep 0.1
+        waited=$((waited + 1))
+      done
+      systemctl stop "$unit.timer" "$unit.service" >/dev/null 2>&1 || true
+      systemctl reset-failed "$unit.timer" "$unit.service" >/dev/null 2>&1 || true
     fi
   fi
 
-  if [[ "$backend" == "process" ]]; then
-    # Test/fallback backend: wait for the deadline before invoking rollback.
-    # Starting the rollback immediately used to race a concurrent
-    # confirm/extend for the owner lock; sleeping is also the faithful timer
-    # semantics, and `stop_deadman` kills the whole process group to cancel.
-    # shellcheck disable=SC2016
-    setsid "${BASH:-bash}" -c '
-      sleep "$1"
-      shift
-      exec "$@"
-    ' _ "$seconds" "$0" "${rollback_args[@]}" >/dev/null 2>&1 9>&- &
-    local pid=$!
+  # Process fallback: wait for the deadline before invoking rollback. Starting
+  # the rollback immediately used to race a concurrent confirm/extend for the
+  # owner lock; sleeping is also the faithful timer semantics, and
+  # `stop_deadman` kills the whole process group to cancel.
+  # shellcheck disable=SC2016
+  setsid "${BASH:-bash}" -c '
+    sleep "$1"
+    shift
+    exec "$@"
+  ' _ "$seconds" "$0" "${rollback_args[@]}" >/dev/null 2>&1 9>&- &
+  local pid=$!
+  if kill -0 "$pid" >/dev/null 2>&1; then
     DEADMAN_UNIT="process:$pid"
     mkdir -p "$RUNTIME_DIR"
     printf '%s\n' "$pid" > "$RUNTIME_DIR/deadman.pid"
     return 0
   fi
 
-  die 9 "failed to arm the dead-man timer"
+  return 1
 }
 
 arm_and_record_deadman() {
   local seconds="$1"
   local epoch
   epoch=$(( $(now_epoch) + seconds ))
-  arm_deadman "$seconds" "$epoch"
+  arm_deadman "$seconds" "$epoch" || die 9 "failed to arm the dead-man timer"
   local at
   at=$(now_iso)
   STATE_JSON=$(printf '%s' "$STATE_JSON" | jq -c \
@@ -943,6 +996,20 @@ arm_and_record_deadman() {
     --argjson cd "$seconds" \
     '.deadmanArmedAt=$at | .deadmanUnit=$unit | .deadmanCancelled=false | .confirmDeadline=$cd | .appliedAt=$at')
   write_state
+}
+
+rearm_deadman() {
+  local seconds="$1"
+  local deadline_epoch="$2"
+  arm_deadman "$seconds" "$deadline_epoch" || return 1
+  local at
+  at=$(now_iso)
+  STATE_JSON=$(printf '%s' "$STATE_JSON" | jq -c \
+    --arg at "$at" \
+    --arg unit "$DEADMAN_UNIT" \
+    '.deadmanArmedAt=$at | .deadmanUnit=$unit | .deadmanCancelled=false')
+  write_state
+  return 0
 }
 
 perform_rollback() {
@@ -1021,17 +1088,22 @@ emit_status_json() {
   if [[ -n "$unit" && "$cancelled" != "true" ]]; then
     armed=true
   fi
+  local live=false
+  if deadman_is_live "$unit"; then
+    live=true
+  fi
 
   jq -n -c \
     --arg phase "$phase" \
     --arg health "$health" \
     --argjson remaining "$remaining" \
     --argjson armed "$armed" \
+    --argjson live "$live" \
     --argjson cancelled "$cancelled" \
     --arg last "$last" \
     '{phase:$phase,health:$health}
      + (if $remaining >= 0 then {remainingSeconds:$remaining} else {} end)
-     + {deadmanArmed:$armed,deadmanCancelled:$cancelled,lastFailingCheck:(if $last == "" then null else $last end)}'
+     + {deadmanArmed:$armed,deadmanLive:$live,deadmanCancelled:$cancelled,lastFailingCheck:(if $last == "" then null else $last end)}'
 }
 
 cmd_status() {
@@ -1051,6 +1123,11 @@ cmd_status() {
   printf 'paramsDigest: %s\n' "$(state_get '.paramsDigest // empty')"
   printf 'confirmDeadline: %s\n' "$(state_get '.confirmDeadline // empty')"
   printf 'deadmanUnit: %s\n' "$(state_get '.deadmanUnit // empty')"
+  if deadman_is_live "$(state_get '.deadmanUnit // empty')"; then
+    printf 'deadmanLive: true\n'
+  else
+    printf 'deadmanLive: false\n'
+  fi
 }
 
 cmd_host_permit() {
@@ -1087,6 +1164,38 @@ cmd_apply() {
 
   if [[ "$phase" == "applied" || "$phase" == "unconfirmed" || "$phase" == "applying" ]]; then
     if [[ "$state_profile" == "$PROFILE" && "$state_plan" == "$plan_digest" && "$state_params" == "$params_digest" ]]; then
+      if [[ "$phase" == "unconfirmed" ]]; then
+        local applied_at
+        local confirm_deadline
+        applied_at=$(state_get '.appliedAt // empty')
+        confirm_deadline=$(state_get '.confirmDeadline // empty')
+        if [[ -z "$applied_at" || -z "$confirm_deadline" ]]; then
+          info "apply no-op: unconfirmed state missing appliedAt/confirmDeadline; rolling back"
+          perform_rollback "deadman"
+          exit 10
+        fi
+        local applied_epoch
+        local target_epoch
+        local remaining
+        applied_epoch=$(date -d "$applied_at" +%s)
+        target_epoch=$((applied_epoch + confirm_deadline))
+        remaining=$((target_epoch - $(now_epoch)))
+        if [[ "$remaining" -le 0 ]]; then
+          info "apply no-op: unconfirmed deadline passed; rolling back"
+          perform_rollback "deadman"
+          exit 10
+        fi
+        local unit
+        unit=$(state_get '.deadmanUnit // empty')
+        if ! deadman_is_live "$unit"; then
+          info "apply no-op: dead-man not live; re-arming for ${remaining}s"
+          if ! rearm_deadman "$remaining" "$target_epoch"; then
+            info "apply no-op: re-arm failed; rolling back (fail closed)"
+            perform_rollback "deadman"
+            exit 10
+          fi
+        fi
+      fi
       info "apply no-op: profile=$PROFILE phase=$phase"
       return 0
     fi
@@ -1151,7 +1260,7 @@ cmd_apply() {
       arm_and_record_deadman "$deadline_seconds"
     fi
 
-    probe_health
+    probe_health soft
     STATE_JSON=$(printf '%s' "$STATE_JSON" | jq -c \
       --arg health "$HEALTH_OVERALL" \
       --argjson checks "$HEALTH_CHECKS_JSON" \
@@ -1207,8 +1316,18 @@ cmd_confirm() {
   [[ "$state_plan" == "$plan_digest" ]] || die 11 "confirm refused: planDigest mismatch"
   [[ "$state_params" == "$params_digest" ]] || die 11 "confirm refused: paramsDigest mismatch"
 
+  # Health is live state, not a frozen apply-time verdict: a datapath that was
+  # degraded at apply time (sshd not up yet) may be healthy now. Probe fresh
+  # and gate on the current result.
+  probe_health strict
+  STATE_JSON=$(printf '%s' "$STATE_JSON" | jq -c \
+    --arg health "$HEALTH_OVERALL" \
+    --argjson checks "$HEALTH_CHECKS_JSON" \
+    '.health=$health | .healthChecks=$checks')
+  write_state
+
   local health
-  health=$(state_get '.health')
+  health="$HEALTH_OVERALL"
   case "$health" in
     fail)
       die 11 "confirm refused: health=fail"
@@ -1269,7 +1388,7 @@ cmd_extend() {
   local unit
   unit=$(state_get '.deadmanUnit // empty')
   stop_deadman "$unit"
-  arm_deadman "$remaining" "$target_epoch"
+  arm_deadman "$remaining" "$target_epoch" || die 9 "extend failed: could not re-arm the dead-man timer"
 
   local at
   local at_epoch
@@ -1361,7 +1480,40 @@ cmd_watchdog() {
       ;;
   esac
 
-  probe_health
+  if [[ "$phase" == "unconfirmed" ]]; then
+    local applied_at
+    local confirm_deadline
+    applied_at=$(state_get '.appliedAt // empty')
+    confirm_deadline=$(state_get '.confirmDeadline // empty')
+    if [[ -z "$applied_at" || -z "$confirm_deadline" ]]; then
+      info "watchdog: unconfirmed state missing appliedAt/confirmDeadline; rolling back"
+      perform_rollback "deadman"
+      return 0
+    fi
+    local applied_epoch
+    local target_epoch
+    local remaining
+    applied_epoch=$(date -d "$applied_at" +%s)
+    target_epoch=$((applied_epoch + confirm_deadline))
+    remaining=$((target_epoch - $(now_epoch)))
+    if [[ "$remaining" -le 0 ]]; then
+      info "watchdog: unconfirmed deadline passed; rolling back"
+      perform_rollback "deadman"
+      return 0
+    fi
+    local unit
+    unit=$(state_get '.deadmanUnit // empty')
+    if ! deadman_is_live "$unit"; then
+      info "watchdog: dead-man not live; re-arming for ${remaining}s"
+      if ! rearm_deadman "$remaining" "$target_epoch"; then
+        info "watchdog: re-arm failed; rolling back (fail closed)"
+        perform_rollback "deadman"
+        return 0
+      fi
+    fi
+  fi
+
+  probe_health strict
   STATE_JSON=$(printf '%s' "$STATE_JSON" | jq -c \
     --arg health "$HEALTH_OVERALL" \
     --argjson checks "$HEALTH_CHECKS_JSON" \

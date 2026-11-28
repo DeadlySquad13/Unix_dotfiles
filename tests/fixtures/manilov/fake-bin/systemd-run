@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Minimal `systemd-run` stand-in: pretend the transient dead-man timer armed.
+# Minimal `systemd-run` stand-in: log the call and pretend the transient
+# dead-man timer armed. MANILOV_FAKE_SYSTEMD_RUN_FAIL=1 makes it fail so the
+# applier's fall-through path can be exercised.
 set -euo pipefail
 if [[ -n "${MANILOV_FAKE_LOG:-}" ]]; then
   {
@@ -7,5 +9,8 @@ if [[ -n "${MANILOV_FAKE_LOG:-}" ]]; then
     printf ' %s' "$@"
     printf '\n'
   } >> "$MANILOV_FAKE_LOG"
+fi
+if [[ "${MANILOV_FAKE_SYSTEMD_RUN_FAIL:-0}" == "1" ]]; then
+  exit 1
 fi
 exit 0

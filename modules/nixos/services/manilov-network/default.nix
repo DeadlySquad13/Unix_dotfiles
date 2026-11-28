@@ -31,6 +31,7 @@
 
   serviceEnvironment = {
     MANILOV_IMAGE_ID = cfg.imageId;
+    MANILOV_SSHD_PORT = toString cfg.sshdPort;
     MANILOV_CONFIRM_DEADLINE = toString cfg.confirmDeadline;
     MANILOV_MAX_CONFIRM_DEADLINE = toString cfg.maxConfirmDeadline;
     MANILOV_ALLOWED_SELECTORS = builtins.toJSON cfg.allowedSelectors;
@@ -141,6 +142,11 @@ in
       version = 1;
       inherit (cfg) profiles;
     };
+
+    # Expose the applier on the system profile so callers can use the stable
+    # /run/current-system/sw/bin/manilov-network path instead of parsing
+    # `systemctl show -p ExecStart`.
+    environment.systemPackages = [ cfg.package ];
   }
   // {
     options.services.manilov-network = {
@@ -204,6 +210,12 @@ in
         type = lib.types.bool;
         default = true;
         description = "Whether the applier runs datapath health probes after apply.";
+      };
+
+      sshdPort = lib.mkOption {
+        type = lib.types.int;
+        default = 2223;
+        description = "TCP port the container sshd listens on; exported to the applier health probe as MANILOV_SSHD_PORT. The systems remain the owner of services.openssh.ports.";
       };
 
       libvirt = {

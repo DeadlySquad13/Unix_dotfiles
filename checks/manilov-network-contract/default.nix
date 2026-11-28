@@ -67,6 +67,9 @@ in
   assert !(opts ? hostName);
   assert cfg.effective.confirmDeadline == 300;
   assert cfg.effective.maxConfirmDeadline == 900;
+  assert cfg.sshdPort == 2223;
+  assert builtins.elem cfg.package node.config.environment.systemPackages;
+  assert service.environment.MANILOV_SSHD_PORT == "2223";
   pkgs.runCommand "manilov-network-contract" {
     nativeBuildInputs = [pkgs.jq];
   } ''
@@ -81,5 +84,7 @@ in
       echo "timer OnUnitActiveSec: ${watchdog.timerConfig.OnUnitActiveSec}"
       echo "effective.confirmDeadline: ${toString cfg.effective.confirmDeadline}"
       echo "effective.maxConfirmDeadline: ${toString cfg.effective.maxConfirmDeadline}"
+      echo "sshdPort: ${toString cfg.sshdPort}"
+      echo "MANILOV_SSHD_PORT: ${service.environment.MANILOV_SSHD_PORT}"
     } > "$out"
   ''

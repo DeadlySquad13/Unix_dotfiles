@@ -20,6 +20,9 @@
     "deadmanArmed": {
       "type": "boolean"
     },
+    "deadmanLive": {
+      "type": "boolean"
+    },
     "deadmanCancelled": {
       "type": "boolean"
     },

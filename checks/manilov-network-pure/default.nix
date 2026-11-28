@@ -30,6 +30,14 @@ in
     chmod -R u+w "$fixtures"
     patchShebangs "$fixtures/fake-bin"
 
+    # netlink-terra-sshd-late.json mirrors netlink-terra.json with sshd
+    # disabled. The eval-time flake source only carries git-tracked files, so
+    # derive it from the tracked base fixture when the checked-in copy is not
+    # present in the store snapshot.
+    if [ ! -f "$fixtures/netlink-terra-sshd-late.json" ]; then
+      jq '.sshd = false' "$fixtures/netlink-terra.json" > "$fixtures/netlink-terra-sshd-late.json"
+    fi
+
     pkg_bin=${lib.escapeShellArg "${package}/bin/manilov-network"}
     runner="$work/manilov-network"
     sed "s|^export PATH=\"|export PATH=\"$fixtures/fake-bin:|" "$pkg_bin" > "$runner"
@@ -62,6 +70,41 @@ in
       mkdir -p "$root/etc/manilov" "$root/run/manilov-network" "$root/var/lib/manilov-network"
       cp "$fixtures/$marker" "$root/etc/manilov/marker.json"
       printf '%s' "$root"
+    }
+
+    # Kill the recorded process dead-man (and its sleep child) for a sandbox.
+    # The systemd backend records a unit name, not a PID, so it is a no-op there.
+    kill_deadman() {
+      local root="$1"
+      local state="$root/var/lib/manilov-network/state.json"
+      if [ -f "$state" ]; then
+        local unit
+        unit=$(jq -r '.deadmanUnit // empty' "$state")
+        case "$unit" in
+          process:*)
+            local pid="''${unit#process:}"
+            if [ -n "$pid" ]; then
+              kill -- "-$pid" 2>/dev/null || kill "$pid" 2>/dev/null || true
+            fi
+            ;;
+        esac
+      fi
+      rm -f "$root/run/manilov-network/deadman.pid"
+    }
+
+    # Poll status until the dead-man is no longer live (or time out). A killed
+    # process can linger briefly as a zombie before it is reaped.
+    expect_deadman_dead() {
+      local root="$1"
+      local i=0
+      while [ "$i" -lt 30 ]; do
+        if [ "$("$runner" status --json --root "$root" | jq -r '.deadmanLive')" != "true" ]; then
+          return 0
+        fi
+        i=$((i + 1))
+        sleep 0.1
+      done
+      return 1
     }
 
     # 1/2. The checked-in smoke script (terra lifecycle, salt check+plan).
@@ -112,6 +155,209 @@ in
       --root "$root" --marker /etc/manilov/marker.json
     if [ -f "$root/run/manilov-network/deadman.pid" ]; then
       kill "$(cat "$root/run/manilov-network/deadman.pid")" 2>/dev/null || true
+    fi
+
+    # 9. Soft sshd at apply: a bridge apply whose sshd is not listening yet
+    # records health=degraded (never fail) and reaches unconfirmed.
+    root=$(new_root soft-sshd terra.json)
+    run_case soft-sshd-apply 0 "$runner" apply --root "$root" \
+      --marker /etc/manilov/marker.json \
+      --netlink-fixture "$fixtures/netlink-terra-sshd-late.json"
+    state="$root/var/lib/manilov-network/state.json"
+    if [ "$(jq -r .phase "$state")" != "unconfirmed" ]; then
+      printf 'FAIL: soft-sshd expected phase unconfirmed, got %s\n' "$(jq -r .phase "$state")" >&2
+      exit 1
+    fi
+    if [ "$(jq -r .health "$state")" != "degraded" ]; then
+      printf 'FAIL: soft-sshd expected health degraded, got %s\n' "$(jq -r .health "$state")" >&2
+      exit 1
+    fi
+    if ! jq -e '.healthChecks[] | select(.name == "sshd" and .status == "degraded")' "$state" >/dev/null; then
+      printf 'FAIL: soft-sshd expected an sshd check with status degraded\n' >&2
+      exit 1
+    fi
+    kill_deadman "$root"
+
+    # 10. deadmanLive tracks the proven process dead-man, not the recorded intent.
+    root=$(new_root deadman-live terra.json)
+    "$runner" apply --root "$root" --marker /etc/manilov/marker.json \
+      --netlink-fixture "$fixtures/netlink-terra.json" >/dev/null
+    live=$("$runner" status --json --root "$root" | jq -r '.deadmanLive')
+    if [ "$live" != "true" ]; then
+      printf 'FAIL: deadmanLive expected true after apply, got %s\n' "$live" >&2
+      exit 1
+    fi
+    kill_deadman "$root"
+    if ! expect_deadman_dead "$root"; then
+      printf 'FAIL: deadmanLive still true after killing the process dead-man\n' >&2
+      exit 1
+    fi
+
+    # 11. Watchdog enforces the confirm deadline. Kill the dead-man first so the
+    # watchdog (not the timer) performs the rollback, then wait past 1s.
+    root=$(new_root watchdog-expiry terra.json)
+    MANILOV_CONFIRM_DEADLINE=1 "$runner" apply --root "$root" \
+      --marker /etc/manilov/marker.json \
+      --netlink-fixture "$fixtures/netlink-terra.json" >/dev/null
+    kill_deadman "$root"
+    sleep 2
+    run_case watchdog-expiry 0 "$runner" watchdog --root "$root" \
+      --marker /etc/manilov/marker.json \
+      --netlink-fixture "$fixtures/netlink-terra.json"
+    state="$root/var/lib/manilov-network/state.json"
+    if [ "$(jq -r .phase "$state")" != "rolled-back" ]; then
+      printf 'FAIL: watchdog-expiry expected phase rolled-back, got %s\n' "$(jq -r .phase "$state")" >&2
+      exit 1
+    fi
+    if [ "$(jq -r '.handoff.reason // empty' "$state")" != "deadman" ]; then
+      printf 'FAIL: watchdog-expiry expected handoff.reason=deadman, got %s\n' "$(jq -r '.handoff.reason // empty' "$state")" >&2
+      exit 1
+    fi
+
+    # 12. Watchdog re-arms a missing dead-man while confirm time remains.
+    root=$(new_root watchdog-rearm terra.json)
+    "$runner" apply --root "$root" --marker /etc/manilov/marker.json \
+      --netlink-fixture "$fixtures/netlink-terra.json" >/dev/null
+    old_unit=$(jq -r '.deadmanUnit // empty' "$root/var/lib/manilov-network/state.json")
+    kill_deadman "$root"
+    if ! expect_deadman_dead "$root"; then
+      printf 'FAIL: watchdog-rearm setup: dead-man still live after kill\n' >&2
+      exit 1
+    fi
+    run_case watchdog-rearm 0 "$runner" watchdog --root "$root" \
+      --marker /etc/manilov/marker.json \
+      --netlink-fixture "$fixtures/netlink-terra.json"
+    new_unit=$(jq -r '.deadmanUnit // empty' "$root/var/lib/manilov-network/state.json")
+    if [ "$new_unit" = "$old_unit" ] || [ -z "$new_unit" ]; then
+      printf 'FAIL: watchdog-rearm did not arm a new dead-man (old=%s new=%s)\n' "$old_unit" "$new_unit" >&2
+      exit 1
+    fi
+    live=$("$runner" status --json --root "$root" | jq -r '.deadmanLive')
+    if [ "$live" != "true" ]; then
+      printf 'FAIL: watchdog-rearm expected deadmanLive=true, got %s\n' "$live" >&2
+      exit 1
+    fi
+    kill_deadman "$root"
+
+    # 13. Systemd dead-man backend: the transient unit receives the marker env
+    # and status reports a live dead-man.
+    log="$work/systemd-run.log"
+    : > "$log"
+    root=$(new_root systemd-deadman terra.json)
+    MANILOV_DEADMAN_BACKEND=systemd MANILOV_FAKE_LOG="$log" \
+      "$runner" apply --root "$root" \
+      --marker /etc/manilov/marker.json \
+      --netlink-fixture "$fixtures/netlink-terra.json" >/dev/null
+    if ! grep -q -- '--setenv=MANILOV_IMAGE_ID=' "$log"; then
+      printf 'FAIL: systemd-run missing --setenv=MANILOV_IMAGE_ID=\n' >&2
+      exit 1
+    fi
+    if ! grep -q -- '--setenv=MANILOV_ALLOWED_SELECTORS=' "$log"; then
+      printf 'FAIL: systemd-run missing --setenv=MANILOV_ALLOWED_SELECTORS=\n' >&2
+      exit 1
+    fi
+    live=$("$runner" status --json --root "$root" | jq -r '.deadmanLive')
+    if [ "$live" != "true" ]; then
+      printf 'FAIL: systemd dead-man expected deadmanLive=true, got %s\n' "$live" >&2
+      exit 1
+    fi
+
+    # 14. Non-fixture sshd probe uses the fake `ss` binary (MANILOV_FAKE_NETLINK
+    # drives the fake `ip`; no --netlink-fixture is passed). The fake `ss`
+    # simulates the image listener on 2223, so probing 2223 passes and probing
+    # 2224 degrades (soft) while still reaching unconfirmed.
+    export MANILOV_FAKE_NETLINK="$fixtures/netlink-terra.json"
+
+    root=$(new_root ss-branch-match terra.json)
+    MANILOV_SSHD_PORT=2223 "$runner" apply --root "$root" \
+      --marker /etc/manilov/marker.json >/dev/null
+    state="$root/var/lib/manilov-network/state.json"
+    if [ "$(jq -r .phase "$state")" != "unconfirmed" ] || [ "$(jq -r .health "$state")" != "pass" ]; then
+      printf 'FAIL: ss-branch-match expected unconfirmed/pass, got %s/%s\n' \
+        "$(jq -r .phase "$state")" "$(jq -r .health "$state")" >&2
+      exit 1
+    fi
+    if ! jq -e '.healthChecks[] | select(.name == "sshd" and .status == "pass")' "$state" >/dev/null; then
+      printf 'FAIL: ss-branch-match expected sshd pass\n' >&2
+      exit 1
+    fi
+    kill_deadman "$root"
+
+    root=$(new_root ss-branch-miss terra.json)
+    MANILOV_SSHD_PORT=2224 "$runner" apply --root "$root" \
+      --marker /etc/manilov/marker.json >/dev/null
+    state="$root/var/lib/manilov-network/state.json"
+    if [ "$(jq -r .phase "$state")" != "unconfirmed" ] || [ "$(jq -r .health "$state")" != "degraded" ]; then
+      printf 'FAIL: ss-branch-miss expected unconfirmed/degraded, got %s/%s\n' \
+        "$(jq -r .phase "$state")" "$(jq -r .health "$state")" >&2
+      exit 1
+    fi
+    if ! jq -e '.healthChecks[] | select(.name == "sshd" and .status == "degraded")' "$state" >/dev/null; then
+      printf 'FAIL: ss-branch-miss expected sshd degraded\n' >&2
+      exit 1
+    fi
+    kill_deadman "$root"
+
+    unset MANILOV_FAKE_NETLINK
+
+    # 15. Apply no-op re-arms a matching unconfirmed state without changing
+    # appliedAt or confirmDeadline.
+    root=$(new_root apply-noop-rearm terra.json)
+    "$runner" apply --root "$root" --marker /etc/manilov/marker.json \
+      --netlink-fixture "$fixtures/netlink-terra.json" >/dev/null
+    state="$root/var/lib/manilov-network/state.json"
+    old_unit=$(jq -r '.deadmanUnit // empty' "$state")
+    old_applied=$(jq -r '.appliedAt // empty' "$state")
+    kill_deadman "$root"
+    if ! expect_deadman_dead "$root"; then
+      printf 'FAIL: apply-noop-rearm setup: dead-man still live after kill\n' >&2
+      exit 1
+    fi
+    run_case apply-noop-rearm 0 "$runner" apply --root "$root" \
+      --marker /etc/manilov/marker.json \
+      --netlink-fixture "$fixtures/netlink-terra.json"
+    new_unit=$(jq -r '.deadmanUnit // empty' "$state")
+    new_applied=$(jq -r '.appliedAt // empty' "$state")
+    case "$new_unit" in
+      process:*) ;;
+      *)
+        printf 'FAIL: apply-noop-rearm expected a process dead-man, got %s\n' "$new_unit" >&2
+        exit 1
+        ;;
+    esac
+    if [ "$new_unit" = "$old_unit" ]; then
+      printf 'FAIL: apply-noop-rearm did not arm a new dead-man (still %s)\n' "$new_unit" >&2
+      exit 1
+    fi
+    if [ "$new_applied" != "$old_applied" ]; then
+      printf 'FAIL: apply-noop-rearm changed appliedAt (%s -> %s)\n' "$old_applied" "$new_applied" >&2
+      exit 1
+    fi
+    live=$("$runner" status --json --root "$root" | jq -r '.deadmanLive')
+    if [ "$live" != "true" ]; then
+      printf 'FAIL: apply-noop-rearm expected deadmanLive=true, got %s\n' "$live" >&2
+      exit 1
+    fi
+    kill_deadman "$root"
+
+    # 16. Apply no-op fails closed when the confirm deadline has already passed.
+    root=$(new_root apply-noop-expired terra.json)
+    MANILOV_CONFIRM_DEADLINE=1 "$runner" apply --root "$root" \
+      --marker /etc/manilov/marker.json \
+      --netlink-fixture "$fixtures/netlink-terra.json" >/dev/null
+    kill_deadman "$root"
+    sleep 2
+    run_case apply-noop-expired 10 "$runner" apply --root "$root" \
+      --marker /etc/manilov/marker.json \
+      --netlink-fixture "$fixtures/netlink-terra.json"
+    state="$root/var/lib/manilov-network/state.json"
+    if [ "$(jq -r .phase "$state")" != "rolled-back" ]; then
+      printf 'FAIL: apply-noop-expired expected phase rolled-back, got %s\n' "$(jq -r .phase "$state")" >&2
+      exit 1
+    fi
+    if [ "$(jq -r '.handoff.reason // empty' "$state")" != "deadman" ]; then
+      printf 'FAIL: apply-noop-expired expected handoff.reason=deadman, got %s\n' "$(jq -r '.handoff.reason // empty' "$state")" >&2
+      exit 1
     fi
 
     # 7/8. Help and version are clean exits and carry the expected strings.

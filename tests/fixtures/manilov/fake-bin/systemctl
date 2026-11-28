@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Minimal `systemctl` stand-in for the dead-man best-effort cancel path.
+# Minimal `systemctl` stand-in for the dead-man liveness/cancel path.
+#
+# `show -p ActiveState --value <unit>` prints `active` (or `inactive` when
+# MANILOV_FAKE_SYSTEMD_INACTIVE=1); `is-active` exits 0/3 to match.
 set -euo pipefail
 if [[ -n "${MANILOV_FAKE_LOG:-}" ]]; then
   {
@@ -8,4 +11,21 @@ if [[ -n "${MANILOV_FAKE_LOG:-}" ]]; then
     printf '\n'
   } >> "$MANILOV_FAKE_LOG"
 fi
+
+state="active"
+if [[ "${MANILOV_FAKE_SYSTEMD_INACTIVE:-0}" == "1" ]]; then
+  state="inactive"
+fi
+
+case "${1:-}" in
+  show)
+    printf '%s\n' "$state"
+    ;;
+  is-active)
+    if [[ "$state" == "active" ]]; then
+      exit 0
+    fi
+    exit 3
+    ;;
+esac
 exit 0

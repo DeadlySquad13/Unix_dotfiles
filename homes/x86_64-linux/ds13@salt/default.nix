@@ -232,7 +232,7 @@ in
     # (see docs/rfc/adding-nix-generated-files-into-container/plan.md).
     bookmarks.projects = {
       writeMode = "activation";
-      writeLinks = false;
+      writeLinks = true;
       # Shared defaults plus the @salt-only `/ai-` scratchpad (previously
       # pushed as a Syncthing `ignorePatterns` entry, which Home Manager drops).
       # The module writes these to `rut-Projects/.stignore`.
@@ -263,6 +263,14 @@ in
       # Exported as JIRA_CONFIG_FILE for a bare `jira`.
       default = "ds13-antiskuf-ASDRE";
 
+      # Project-specific modules live under
+      # `modules/home/apps/development/jira-cli/projects/`.
+      # They carry key/type/metadata; this host only enables them.
+      projects = {
+        ASDRE.enable = true;
+        FJDRE.enable = true;
+      };
+
       orgs.ds13 = {
         loginSecret = "jira_personal_login";
         installation = "Cloud";
@@ -276,12 +284,9 @@ in
         sites.antiskuf = {
           serverSecret = "jira_personal_antiskuf_site_server";
           cloudId = "0a71bd79-c53f-4219-9b44-889c0bf92253";
-          # `jira-ds13-antiskuf` shortcut.
+          # `jira-ds13-antiskuf` shortcut. The `ASDRE` space is injected by
+          # `development.jira-cli.projects.ASDRE`.
           defaultSpace = "ASDRE";
-          spaces.ASDRE = {
-            # JPD spaces are team-managed.
-            spaceType = "next-gen";
-          };
         };
 
         # FindingJob_discovery--roadmap-exploring lives on a different site in
@@ -290,11 +295,9 @@ in
         sites.finding-work = {
           serverSecret = "jira_personal_finding_job_site_server";
           cloudId = "b51309ad-cdbd-4352-9f01-1949a65f2f22";
-          # `jira-ds13-finding-work` shortcut.
+          # `jira-ds13-finding-work` shortcut. The `FJDRE` space is injected
+          # by `development.jira-cli.projects.FJDRE`.
           defaultSpace = "FJDRE";
-          spaces.FJDRE = {
-            # JPD spaces are team-managed.
-          };
         };
       };
     };

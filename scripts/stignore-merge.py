@@ -68,6 +68,272 @@ EXIT_OK = 0
 EXIT_MISSING = 1
 
 
+def _is_within(child: str, root: str) -> bool:
+    """Return True when ``child`` is ``root`` or below it."""
+    try:
+        return os.path.commonpath([root, child]) == root
+    except ValueError:
+        return False
+
+
+# ---------------------------------------------------------------------------
+# Absolute (foreign-root) alias remapping
+# ---------------------------------------------------------------------------
+_REMAP_WARNINGS: list[tuple[str, str]] = []
+_REMAP_NOTED: set[tuple[str, str]] = set()
+
+
+def _note_remap(target: str, local: str) -> None:
+    """Record one applied remap, deduplicated by ``(target, local)``."""
+    entry = (target, local)
+    if entry in _REMAP_NOTED:
+        return
+    _REMAP_NOTED.add(entry)
+    _REMAP_WARNINGS.append(entry)
+
+
+def _take_remap_warnings() -> list[tuple[str, str]]:
+    """Return and clear the remaps recorded since the last call."""
+    global _REMAP_WARNINGS
+    remaps = list(_REMAP_WARNINGS)
+    _REMAP_WARNINGS = []
+    return remaps
+
+
+def remap_alias_target(target: str, projects_root: str) -> str | None:
+    """Map a dangling absolute alias target under a like-named root.
+
+    ``/Users/<user>/Projects/<suffix>`` is remapped to
+    ``<projects_root>/<suffix>`` when ``basename(projects_root)`` matches the
+    last ``Projects`` component and the local path exists. Falls back to
+    ``<projects_root>/basename(target)`` only when no such component exists.
+    The result must exist and stay inside ``projects_root``.
+    """
+    # Keep in sync with the other copies in scripts/ (no runtime import: the
+    # activation writer is a standalone store file).
+    if not os.path.isabs(target):
+        return None
+    root = os.path.realpath(projects_root)
+    stripped = target.rstrip("/")
+    if not stripped:
+        return None
+    parts = stripped.split("/")
+    root_name = os.path.basename(root)
+    index = None
+    for position in range(len(parts) - 1, -1, -1):
+        if parts[position] == root_name:
+            index = position
+            break
+    if index is not None:
+        suffix = parts[index + 1:]
+        candidate = os.path.join(root, *suffix) if suffix else root
+        candidates = [candidate]
+    else:
+        basename = os.path.basename(stripped)
+        candidates = [os.path.join(root, basename)] if basename else []
+    for candidate in candidates:
+        candidate = os.path.normpath(candidate)
+        if not _is_within(candidate, root):
+            continue
+        if not os.path.exists(candidate):
+            continue
+        local = os.path.realpath(candidate)
+        if not _is_within(local, root):
+            continue
+        _note_remap(stripped, local)
+        return local
+    return None
+
+
+def resolve_symlink_component(path: str, projects_root: str) -> str | None:
+    """Resolve one symlink ``path`` to a real path inside the projects root.
+
+    ``path`` is returned unchanged when it is not a symlink. Relative targets
+    resolve against the link's directory; a dangling absolute target is
+    remapped with :func:`remap_alias_target`. ``None`` means the link is
+    dangling/unresolvable or the result escapes the root.
+    """
+    if not os.path.islink(path):
+        return path
+    root = os.path.realpath(projects_root)
+    target = os.readlink(path)
+    if os.path.isabs(target):
+        if os.path.exists(path):
+            resolved = os.path.realpath(path)
+        else:
+            resolved = remap_alias_target(target, projects_root)
+        if resolved is None:
+            return None
+    else:
+        candidate = os.path.normpath(
+            os.path.join(os.path.dirname(path), target)
+        )
+        if os.path.exists(candidate):
+            resolved = os.path.realpath(candidate)
+        else:
+            resolved = remap_alias_target(target, projects_root)
+            if resolved is None:
+                return None
+    if not _is_within(resolved, root):
+        return None
+    return resolved
+
+
+def resolve_relative(root: str, relative: str) -> str | None:
+    """Resolve ``relative`` under ``root``, following symlink components.
+
+    Each component is walked in turn; a symlink component is resolved with
+    :func:`resolve_symlink_component` and the walk continues from the resolved
+    location, so nested aliases are followed. ``None`` means a component is
+    dangling/unresolvable or escapes ``root``.
+    """
+    # Keep in sync with the other copies in scripts/.
+    root = os.path.realpath(root)
+    current = root
+    parts = [
+        part
+        for part in relative.strip("/").split("/")
+        if part not in ("", ".")
+    ]
+    for part in parts:
+        if part == "..":
+            return None
+        candidate = os.path.join(current, part)
+        resolved = resolve_symlink_component(candidate, root)
+        if resolved is None:
+            return None
+        current = resolved
+    if not _is_within(current, root):
+        return None
+    return current
+
+
+def _offending_symlink(
+    abs_path: str, root: str
+) -> tuple[str, str] | None:
+    """Return the first dangling/escaping symlink above ``abs_path``.
+
+    The pair is ``(logical, real)``: the symlink path as it appears under
+    ``root`` and the target ``realpath`` resolves it to. ``None`` means every
+    symlink component stays inside ``root`` (or there is none).
+    """
+    parent = os.path.dirname(os.path.normpath(abs_path))
+    relative = os.path.relpath(parent, root)
+    if relative in (".", "..") or relative.startswith(".." + os.sep):
+        return None
+    current = root
+    for part in relative.split(os.sep):
+        current = os.path.join(current, part)
+        if not os.path.islink(current):
+            continue
+        real = os.path.realpath(current)
+        if not os.path.exists(current) or not _is_within(real, root):
+            return current, real
+    return None
+
+
+def classify_parent(abs_path: str, root: str) -> str:
+    """Return 'inside' | 'missing-alias' | 'escapes' for the parent chain."""
+    root = os.path.realpath(root)
+    parent_real = os.path.realpath(os.path.dirname(abs_path))
+    if _is_within(parent_real, root):
+        return "inside"
+    offending = _offending_symlink(abs_path, root)
+    if offending is None:
+        # No symlink component: the parent may simply not exist yet.
+        return "inside"
+    logical, _real = offending
+    if not os.path.exists(logical):
+        return "missing-alias"
+    return "escapes"
+
+
+class AliasAnalysis:
+    """Alias expansion counts plus deduplicated warnings."""
+
+    def __init__(
+        self,
+        expanded: list[str],
+        *,
+        logical: int,
+        real: int,
+        base: int,
+        missing: int,
+        warnings: list[str],
+    ) -> None:
+        self.expanded = expanded
+        self.logical = logical
+        self.real = real
+        self.base = base
+        self.missing = missing
+        self.warnings = warnings
+
+    def summary(self, file_path: str) -> str:
+        return (
+            f"stignore: {self.logical} logical, {self.real} real "
+            f"({self.base} base), file={file_path}"
+        )
+
+
+def _display_path(path: str, root: str) -> str:
+    if _is_within(path, root):
+        return "/" + os.path.relpath(path, root).replace(os.sep, "/")
+    return path
+
+
+def analyze_alias_patterns(
+    patterns: list[str], projects_root: str
+) -> AliasAnalysis:
+    """Expand ``patterns`` and report alias counts for stderr diagnostics."""
+    root = os.path.realpath(projects_root)
+    _take_remap_warnings()  # drop records left by direct helper calls
+    expanded = expand_alias_patterns(patterns, projects_root)
+    remaps = _take_remap_warnings()
+    original = list(dict.fromkeys(patterns))
+    original_set = set(original)
+    logical_patterns = [p for p in original if p.startswith("/")]
+    base_patterns = [p for p in original if not p.startswith("/")]
+    real_variants = [p for p in expanded if p not in original_set]
+
+    missing = 0
+    seen: set[tuple[str, str]] = set()
+    warnings: list[str] = [
+        f"alias remapped: {target} -> {local}"
+        for target, local in remaps
+    ]
+    for pattern in logical_patterns:
+        relative = pattern.lstrip("/")
+        # A parent that already resolves (including a successful remap) needs
+        # no diagnostic; only genuinely unresolvable aliases warn here.
+        if resolve_relative(root, os.path.dirname(relative)) is not None:
+            continue
+        abs_path = os.path.normpath(os.path.join(root, relative))
+        missing += 1
+        parent = os.path.dirname(abs_path)
+        offending = _offending_symlink(abs_path, root)
+        key = offending if offending is not None else (
+            parent,
+            os.path.realpath(parent),
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        warnings.append(
+            "alias does not resolve inside "
+            f"{root}: {_display_path(parent, root)} -> "
+            f"{os.path.realpath(parent)}"
+        )
+
+    return AliasAnalysis(
+        expanded,
+        logical=len(logical_patterns),
+        real=len(real_variants),
+        base=len(base_patterns),
+        missing=missing,
+        warnings=warnings,
+    )
+
+
 def expand_alias_patterns(
     patterns: list[str], projects_root: str
 ) -> list[str]:
@@ -97,21 +363,20 @@ def expand_alias_patterns(
         add(pattern)
         if not pattern.startswith("/"):
             continue
-        abs_path = os.path.normpath(
-            os.path.join(root, pattern.lstrip("/"))
+        relative = pattern.lstrip("/")
+        parent = resolve_relative(root, os.path.dirname(relative))
+        if parent is None:
+            continue
+        abs_path = os.path.normpath(os.path.join(root, relative))
+        real_path = os.path.normpath(
+            os.path.join(parent, os.path.basename(relative))
         )
-        parent_real = os.path.realpath(os.path.dirname(abs_path))
-        real_path = os.path.join(parent_real, os.path.basename(abs_path))
         if real_path == abs_path:
             continue
-        try:
-            inside = os.path.commonpath([root, real_path]) == root
-        except ValueError:
-            inside = False
-        if not inside:
+        if not _is_within(real_path, root):
             continue
-        relative = os.path.relpath(real_path, root).replace(os.sep, "/")
-        add("/" + relative)
+        relative_real = os.path.relpath(real_path, root).replace(os.sep, "/")
+        add("/" + relative_real)
 
     return expanded
 
@@ -240,6 +505,11 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         metavar="PATTERN",
         help="Pattern to ensure is present; repeat for each pattern.",
     )
+    parser.add_argument(
+        "--quiet",
+        action="store_true",
+        help="Suppress the alias summary and warnings (errors still print).",
+    )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--dry-run",
@@ -258,7 +528,14 @@ def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
     patterns = args.pattern
     if args.projects_root is not None:
-        patterns = expand_alias_patterns(patterns, args.projects_root)
+        analysis = analyze_alias_patterns(patterns, args.projects_root)
+        patterns = analysis.expanded
+        if not args.quiet:
+            print(analysis.summary(args.file), file=sys.stderr)
+            for message in analysis.warnings:
+                print(
+                    f"stignore: WARNING {message}", file=sys.stderr
+                )
     return merge(
         Path(args.file),
         patterns,

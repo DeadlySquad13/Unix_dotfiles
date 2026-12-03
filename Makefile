@@ -210,6 +210,8 @@ include Makefile.opencode-mcp
 PROJECT_CONFIGS_HOME ?= ds13@salt
 PROJECT_CONFIGS_ARGS ?=
 
+# --write-links reads <projects_root>/.stignore by default (the file Syncthing
+# applies); pass --effective-ignore-file to override.
 project-configs-salt:
 	payload=$$(nix eval --impure --raw '.#homeConfigurations."$(PROJECT_CONFIGS_HOME)".config.ds-omega.bookmarks.projects.generatorPayloadPath') && \
 	python3 scripts/project-configs-salt.py --input "$$payload" $(PROJECT_CONFIGS_ARGS)
@@ -217,4 +219,18 @@ project-configs-salt:
 project-configs-salt-check:
 	payload=$$(nix eval --impure --raw '.#homeConfigurations."$(PROJECT_CONFIGS_HOME)".config.ds-omega.bookmarks.projects.generatorPayloadPath') && \
 	python3 scripts/project-configs-salt.py --input "$$payload" --check
+
+# Unit tests for the non-destructive `.stignore` merge helper (stdlib only).
+.PHONY: stignore-merge-check
+stignore-merge-check:
+	python3 scripts/test_stignore_merge.py
+
+# End-to-end check that the live Syncthing `/rest/db/ignores` response matches
+# the generated `.stignore`. Read-only: GET requests only. It must run on a
+# host where Syncthing is running (@creamsoda or @salt) and exits 0 with SKIP
+# when no config/daemon is reachable. To validate offline, point it at a
+# recorded response with `--payload-file PATH`.
+.PHONY: stignore-syncthing-e2e
+stignore-syncthing-e2e:
+	python3 scripts/stignore-syncthing-e2e.py --strict
 

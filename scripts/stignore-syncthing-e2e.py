@@ -52,6 +52,146 @@ EXIT_USAGE = 2
 # ---------------------------------------------------------------------------
 # Alias expansion (duplicated on purpose)
 # ---------------------------------------------------------------------------
+def _is_within(child: str, root: str) -> bool:
+    """Return True when ``child`` is ``root`` or below it."""
+    try:
+        return os.path.commonpath([root, child]) == root
+    except ValueError:
+        return False
+
+
+# ---------------------------------------------------------------------------
+# Absolute (foreign-root) alias remapping
+# ---------------------------------------------------------------------------
+_REMAP_WARNINGS: list[tuple[str, str]] = []
+_REMAP_NOTED: set[tuple[str, str]] = set()
+
+
+def _note_remap(target: str, local: str) -> None:
+    """Record one applied remap, deduplicated by ``(target, local)``."""
+    entry = (target, local)
+    if entry in _REMAP_NOTED:
+        return
+    _REMAP_NOTED.add(entry)
+    _REMAP_WARNINGS.append(entry)
+
+
+def _take_remap_warnings() -> list[tuple[str, str]]:
+    """Return and clear the remaps recorded since the last call."""
+    global _REMAP_WARNINGS
+    remaps = list(_REMAP_WARNINGS)
+    _REMAP_WARNINGS = []
+    return remaps
+
+
+def remap_alias_target(target: str, projects_root: str) -> str | None:
+    """Map a dangling absolute alias target under a like-named root.
+
+    ``/Users/<user>/Projects/<suffix>`` is remapped to
+    ``<projects_root>/<suffix>`` when ``basename(projects_root)`` matches the
+    last ``Projects`` component and the local path exists. Falls back to
+    ``<projects_root>/basename(target)`` only when no such component exists.
+    The result must exist and stay inside ``projects_root``.
+    """
+    # Keep in sync with the other copies in scripts/ (no runtime import: the
+    # comparison check is a standalone store file).
+    if not os.path.isabs(target):
+        return None
+    root = os.path.realpath(projects_root)
+    stripped = target.rstrip("/")
+    if not stripped:
+        return None
+    parts = stripped.split("/")
+    root_name = os.path.basename(root)
+    index = None
+    for position in range(len(parts) - 1, -1, -1):
+        if parts[position] == root_name:
+            index = position
+            break
+    if index is not None:
+        suffix = parts[index + 1:]
+        candidate = os.path.join(root, *suffix) if suffix else root
+        candidates = [candidate]
+    else:
+        basename = os.path.basename(stripped)
+        candidates = [os.path.join(root, basename)] if basename else []
+    for candidate in candidates:
+        candidate = os.path.normpath(candidate)
+        if not _is_within(candidate, root):
+            continue
+        if not os.path.exists(candidate):
+            continue
+        local = os.path.realpath(candidate)
+        if not _is_within(local, root):
+            continue
+        _note_remap(stripped, local)
+        return local
+    return None
+
+
+def resolve_symlink_component(path: str, projects_root: str) -> str | None:
+    """Resolve one symlink ``path`` to a real path inside the projects root.
+
+    ``path`` is returned unchanged when it is not a symlink. Relative targets
+    resolve against the link's directory; a dangling absolute target is
+    remapped with :func:`remap_alias_target`. ``None`` means the link is
+    dangling/unresolvable or the result escapes the root.
+    """
+    if not os.path.islink(path):
+        return path
+    root = os.path.realpath(projects_root)
+    target = os.readlink(path)
+    if os.path.isabs(target):
+        if os.path.exists(path):
+            resolved = os.path.realpath(path)
+        else:
+            resolved = remap_alias_target(target, projects_root)
+        if resolved is None:
+            return None
+    else:
+        candidate = os.path.normpath(
+            os.path.join(os.path.dirname(path), target)
+        )
+        if os.path.exists(candidate):
+            resolved = os.path.realpath(candidate)
+        else:
+            resolved = remap_alias_target(target, projects_root)
+            if resolved is None:
+                return None
+    if not _is_within(resolved, root):
+        return None
+    return resolved
+
+
+def resolve_relative(root: str, relative: str) -> str | None:
+    """Resolve ``relative`` under ``root``, following symlink components.
+
+    Each component is walked in turn; a symlink component is resolved with
+    :func:`resolve_symlink_component` and the walk continues from the resolved
+    location, so nested aliases are followed. ``None`` means a component is
+    dangling/unresolvable or escapes ``root``.
+    """
+    # Keep in sync with the other copies in scripts/.
+    root = os.path.realpath(root)
+    current = root
+    parts = [
+        part
+        for part in relative.strip("/").split("/")
+        if part not in ("", ".")
+    ]
+    for part in parts:
+        if part == "..":
+            return None
+        candidate = os.path.join(current, part)
+        resolved = resolve_symlink_component(candidate, root)
+        if resolved is None:
+            return None
+        current = resolved
+    if not _is_within(current, root):
+        return None
+    return current
+
+
 def expand_alias_patterns(
     patterns: list[str], projects_root: str
 ) -> list[str]:
@@ -81,21 +221,20 @@ def expand_alias_patterns(
         add(pattern)
         if not pattern.startswith("/"):
             continue
-        abs_path = os.path.normpath(
-            os.path.join(root, pattern.lstrip("/"))
+        relative = pattern.lstrip("/")
+        parent = resolve_relative(root, os.path.dirname(relative))
+        if parent is None:
+            continue
+        abs_path = os.path.normpath(os.path.join(root, relative))
+        real_path = os.path.normpath(
+            os.path.join(parent, os.path.basename(relative))
         )
-        parent_real = os.path.realpath(os.path.dirname(abs_path))
-        real_path = os.path.join(parent_real, os.path.basename(abs_path))
         if real_path == abs_path:
             continue
-        try:
-            inside = os.path.commonpath([root, real_path]) == root
-        except ValueError:
-            inside = False
-        if not inside:
+        if not _is_within(real_path, root):
             continue
-        relative = os.path.relpath(real_path, root).replace(os.sep, "/")
-        add("/" + relative)
+        relative_real = os.path.relpath(real_path, root).replace(os.sep, "/")
+        add("/" + relative_real)
 
     return expanded
 
@@ -122,19 +261,47 @@ def _has_symlink_ancestor(pattern: str, projects_root: str) -> bool:
     return False
 
 
+def _unresolved_alias(
+    pattern: str, projects_root: str
+) -> tuple[str, str] | None:
+    """Return the first dangling/absolute alias above ``pattern``."""
+    if not pattern.startswith("/"):
+        return None
+    root = os.path.realpath(projects_root)
+    abs_path = os.path.normpath(os.path.join(root, pattern.lstrip("/")))
+    parent = os.path.dirname(abs_path)
+    relative = os.path.relpath(parent, root)
+    if relative in (".", "..") or relative.startswith(".." + os.sep):
+        return None
+    current = root
+    for part in relative.split(os.sep):
+        current = os.path.join(current, part)
+        if not os.path.islink(current):
+            continue
+        target = os.readlink(current)
+        if os.path.isabs(target) or not os.path.exists(current):
+            return current, target
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Pure comparison
 # ---------------------------------------------------------------------------
-def load_stignore(path: str | os.PathLike[str]) -> list[str]:
-    """Read ``.stignore`` lines, dropping blanks and ``//`` comments."""
-    text = Path(path).read_text(encoding="utf-8")
-    patterns: list[str] = []
-    for line in text.splitlines():
+def clean_ignore_lines(lines: list[str]) -> list[str]:
+    """Drop blanks, ``//`` comments and ``#`` comments from ignore lines."""
+    cleaned: list[str] = []
+    for line in lines:
         stripped = line.strip()
-        if not stripped or stripped.startswith("//"):
+        if not stripped or stripped.startswith(("//", "#")):
             continue
-        patterns.append(stripped)
-    return patterns
+        cleaned.append(stripped)
+    return cleaned
+
+
+def load_stignore(path: str | os.PathLike[str]) -> list[str]:
+    """Read ``.stignore`` lines, dropping blanks and comments."""
+    text = Path(path).read_text(encoding="utf-8")
+    return clean_ignore_lines(text.splitlines())
 
 
 def expected_expanded(pattern: str) -> list[str]:
@@ -158,6 +325,32 @@ def expected_expanded(pattern: str) -> list[str]:
     ]
 
 
+# Modifiers Syncthing may prepend to an expanded form. ``(?i)`` is emitted by
+# some versions and omitted by others; ``(?d)`` enables deletion of ignored
+# files in an otherwise empty directory. ``!`` is a negation and is
+# deliberately NOT stripped: it changes the meaning of the pattern.
+_EXPANDED_MODIFIERS = ("(?i)", "(?d)")
+
+
+def normalize_expanded(form: str) -> str:
+    """Strip optional modifiers and case-fold an expanded form for comparison.
+
+    Different Syncthing versions return ``(?i)/ai-`` or plain ``/ai-`` for the
+    same pattern. Comparing the normalised form keeps the check version
+    independent without weakening it: the path and ``/**`` shape still have to
+    match, and a negated form never satisfies a positive one.
+    """
+    value = form.strip()
+    changed = True
+    while changed:
+        changed = False
+        for prefix in _EXPANDED_MODIFIERS:
+            if value.startswith(prefix):
+                value = value[len(prefix):]
+                changed = True
+    return value.lower()
+
+
 class Report:
     """Comparison result; ``ok`` is false when any error was recorded."""
 
@@ -167,6 +360,9 @@ class Report:
         self.warnings: list[dict] = []
         self.folder: dict = {}
         self.counts: dict = {}
+        self.version: str | None = None
+        self.folder_state: str | None = None
+        self.expanded_available = False
 
     def error(
         self, code: str, message: str, pattern: str | None = None
@@ -192,7 +388,20 @@ class Report:
             "warnings": self.warnings,
             "folder": self.folder,
             "counts": self.counts,
+            "version": self.version,
+            "folder_state": self.folder_state,
+            "expanded_available": self.expanded_available,
         }
+
+
+def _expanded_hint(folder_state: str | None) -> str:
+    """Return the operator hint for an unavailable ``expanded`` list."""
+    if (folder_state or "").lower() == "paused":
+        return "folder is paused; resume it and re-run"
+    return (
+        "daemon may not have reloaded .stignore; "
+        "trigger a rescan or restart Syncthing"
+    )
 
 
 def compare(
@@ -202,11 +411,23 @@ def compare(
     projects_root: str,
     *,
     strict: bool = False,
+    require_expanded: bool = False,
+    version: str | None = None,
+    folder_state: str | None = None,
 ) -> Report:
     """Compare the file patterns with the daemon's parsed ignore state."""
     report = Report()
+    report.version = version
+    report.folder_state = folder_state
+    # The daemon may echo comments back; normalise both sides identically so a
+    # commented manual entry is never reported as EXTRA_IN_API.
+    api_ignore = clean_ignore_lines(api_ignore)
     api_ignore_set = set(api_ignore)
-    api_expanded_set = set(api_expanded)
+    # Expanded forms differ across versions only by optional modifiers; compare
+    # the normalised shape so both ``(?i)/ai-`` and ``/ai-`` pass.
+    api_expanded_norm = {normalize_expanded(form) for form in api_expanded}
+    expanded_available = bool(api_expanded)
+    report.expanded_available = expanded_available
     file_set = set(patterns)
 
     # Rule 1: the file and the daemon's raw ignore list agree.
@@ -232,16 +453,46 @@ def compare(
         else:
             report.warn("EXTRA_IN_API", message, entry)
 
-    # Rule 2: every pattern has its expanded forms.
-    for pattern in patterns:
-        for form in expected_expanded(pattern):
-            if form not in api_expanded_set:
-                report.error(
-                    "MISSING_EXPANDED",
-                    f"expected expanded form {form!r} for pattern "
-                    f"{pattern!r}",
-                    pattern,
-                )
+    # Rule 2: every pattern has its expanded forms. The daemon can return an
+    # empty ``expanded`` list while ``ignore`` is populated (paused folder or
+    # stale parse); that is a single warning by default, not one error per
+    # pattern. ``--require-expanded`` makes it fatal for fixture checks.
+    if api_ignore and not expanded_available:
+        hint = _expanded_hint(folder_state)
+        message = (
+            "expanded ignore forms are unavailable for this folder "
+            f"(version={version or 'unknown'}, "
+            f"state={folder_state or 'unknown'}, "
+            f"ignore={len(api_ignore)}); {hint}"
+        )
+        if require_expanded:
+            report.error("EXPANDED_UNAVAILABLE", message)
+        else:
+            report.warn("EXPANDED_UNAVAILABLE", message)
+    if expanded_available:
+        matched = [
+            pattern
+            for pattern in patterns
+            if any(
+                normalize_expanded(form) in api_expanded_norm
+                for form in expected_expanded(pattern)
+            )
+        ]
+        if patterns and not matched:
+            report.warn(
+                "EXPANDED_FORMAT_MISMATCH",
+                "no pattern matched the daemon's expanded forms; "
+                f"sample={api_expanded[:5]!r}",
+            )
+        for pattern in patterns:
+            for form in expected_expanded(pattern):
+                if normalize_expanded(form) not in api_expanded_norm:
+                    report.error(
+                        "MISSING_EXPANDED",
+                        f"expected expanded form {form!r} for pattern "
+                        f"{pattern!r}",
+                        pattern,
+                    )
 
     # Rule 3: alias coverage. The real location must be ignored too.
     for pattern in patterns:
@@ -253,8 +504,8 @@ def compare(
         missing_in: list[str] = []
         if real not in api_ignore_set:
             missing_in.append("ignore")
-        if any(
-            form not in api_expanded_set
+        if expanded_available and any(
+            normalize_expanded(form) not in api_expanded_norm
             for form in expected_expanded(real)
         ):
             missing_in.append("expanded")
@@ -274,18 +525,27 @@ def compare(
         if not _has_symlink_ancestor(pattern, projects_root):
             continue
         if real_variant(pattern, projects_root) is None:
-            report.error(
-                "MISSING_REAL_VARIANT",
-                f"{pattern!r} passes through a symlink but no real "
-                "variant inside the projects root could be derived; "
-                "the ignore boundary is incomplete",
-                pattern,
-            )
+            alias = _unresolved_alias(pattern, projects_root)
+            if alias is not None:
+                link_path, target = alias
+                message = (
+                    f"alias {link_path} -> {target} is not resolved inside "
+                    f"{projects_root}; fix the taxonomy symlink "
+                    "(use a relative target)"
+                )
+            else:
+                message = (
+                    f"{pattern!r} passes through a symlink but no real "
+                    "variant inside the projects root could be derived; "
+                    "the ignore boundary is incomplete"
+                )
+            report.error("MISSING_REAL_VARIANT", message, pattern)
 
     report.counts = {
         "file_patterns": len(patterns),
         "api_ignore": len(api_ignore),
         "api_expanded": len(api_expanded),
+        "expanded_available": expanded_available,
         "errors": len(report.errors),
         "warnings": len(report.warnings),
     }
@@ -310,7 +570,20 @@ def load_payload(path: str | os.PathLike[str]) -> dict:
         raise ValueError("payload 'ignores' must be an object")
     if not isinstance(folders, list):
         raise ValueError("payload 'folders' must be a list")
-    return {"ignores": ignores, "folders": folders}
+    system_status = data.get("system_status")
+    db_status = data.get("db_status")
+    version = data.get("version")
+    if not version and isinstance(system_status, dict):
+        version = system_status.get("version")
+    folder_state = data.get("folder_state")
+    if not folder_state and isinstance(db_status, dict):
+        folder_state = db_status.get("state")
+    return {
+        "ignores": ignores,
+        "folders": folders,
+        "version": version,
+        "folder_state": folder_state,
+    }
 
 
 def folder_path_from(folders: list, folder_id: str) -> str | None:
@@ -399,18 +672,48 @@ def find_config_xml() -> str | None:
     return None
 
 
+def _child_text(gui, tag: str, attr: str | None = None) -> str:
+    """Return ``gui/<tag>`` text, falling back to the same-named attribute.
+
+    Syncthing writes ``<apikey>`` and ``<address>`` as child elements of
+    ``<gui>``; older or hand-edited files may still use attributes. The
+    element wins when both carry a value.
+    """
+    element = gui.find(tag)
+    if element is not None:
+        text = (element.text or "").strip()
+        if text:
+            return text
+    return (gui.get(attr or tag) or "").strip()
+
+
+def _find_gui(root):
+    """Return the ``<gui>`` element, tolerating an unknown root tag."""
+    gui = root.find("gui")
+    if gui is None:
+        gui = root.find(".//gui")
+    return gui
+
+
 def parse_config(path: str | os.PathLike[str]) -> dict:
     """Parse the GUI API key, address, and TLS flag from ``config.xml``."""
     root = ET.parse(path).getroot()
-    gui = root.find("gui")
+    gui = _find_gui(root)
     if gui is None:
-        raise RuntimeError(f"{path}: no <gui> element")
-    address = (gui.get("address") or "127.0.0.1:8384").strip()
-    tls = (gui.get("tls") or "").strip().lower() == "true"
+        raise RuntimeError(f"{path}: no GUI API key configured")
+    address = _child_text(gui, "address") or "127.0.0.1:8384"
+    tls_attr = (gui.get("tls") or "").strip()
+    tls = (tls_attr or _child_text(gui, "tls")).lower() == "true"
+    enabled_attr = gui.get("enabled")
+    if enabled_attr is None:
+        enabled = True
+    else:
+        enabled = enabled_attr.strip().lower() != "false"
     return {
-        "api_key": (gui.get("apikey") or "").strip(),
+        "api_key": _child_text(gui, "apikey"),
         "address": address,
         "tls": tls,
+        "enabled": enabled,
     }
 
 
@@ -461,11 +764,24 @@ def _curl_get(endpoint: dict, path: str, api_key: str) -> object:
         raise RuntimeError(f"invalid JSON from {path}: {exc}") from exc
 
 
+def _optional_get(endpoint: dict, path: str, api_key: str) -> object | None:
+    """GET ``path`` best-effort; diagnostics must never abort the check."""
+    try:
+        return _curl_get(endpoint, path, api_key)
+    except (OSError, RuntimeError):
+        return None
+
+
 def fetch_live(
     folder_id: str, config_path: str, *, verbose: bool = False
 ) -> dict:
     """GET the folder list and the parsed ignore state from the daemon."""
     config = parse_config(config_path)
+    if not config.get("enabled", True):
+        raise RuntimeError(
+            f"{config_path}: the Syncthing GUI/API is disabled "
+            '(gui enabled="false")'
+        )
     if not config["api_key"]:
         raise RuntimeError(f"{config_path}: no GUI API key configured")
     endpoint = _endpoint(config)
@@ -490,7 +806,27 @@ def fetch_live(
     )
     if not isinstance(ignores, dict):
         raise RuntimeError("/rest/db/ignores did not return an object")
-    return {"ignores": ignores, "folders": folders, "config": config}
+    status = _optional_get(
+        endpoint, "/rest/system/status", config["api_key"]
+    )
+    db_status = _optional_get(
+        endpoint,
+        "/rest/db/status?" + query,
+        config["api_key"],
+    )
+    version = status.get("version") if isinstance(status, dict) else None
+    folder_state = (
+        db_status.get("state") if isinstance(db_status, dict) else None
+    )
+    return {
+        "ignores": ignores,
+        "folders": folders,
+        "config": config,
+        "system_status": status if isinstance(status, dict) else {},
+        "db_status": db_status if isinstance(db_status, dict) else {},
+        "version": version,
+        "folder_state": folder_state,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -535,6 +871,14 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         "--strict",
         action="store_true",
         help="Treat extra patterns in the API as errors.",
+    )
+    parser.add_argument(
+        "--require-expanded",
+        action="store_true",
+        help=(
+            "Treat an unavailable API 'expanded' list as an error "
+            "(default: warning)."
+        ),
     )
     parser.add_argument(
         "--json", action="store_true", help="Print a machine-readable report."
@@ -585,7 +929,8 @@ def _print_human(report: Report) -> None:
     counts = report.counts
     print(
         "patterns={file_patterns} api_ignore={api_ignore} "
-        "api_expanded={api_expanded} errors={errors} "
+        "api_expanded={api_expanded} "
+        "expanded_available={expanded_available} errors={errors} "
         "warnings={warnings}".format(**counts)
     )
     print("PASS" if report.ok else "FAIL")
@@ -648,6 +993,9 @@ def main(argv: list[str] | None = None) -> int:
         list(ignores.get("expanded") or []),
         projects_root,
         strict=args.strict,
+        require_expanded=args.require_expanded,
+        version=payload.get("version"),
+        folder_state=payload.get("folder_state"),
     )
     report.folder = {
         "id": args.folder_id,

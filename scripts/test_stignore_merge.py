@@ -41,6 +41,13 @@ class StignoreMergeTests(unittest.TestCase):
             code = stignore.main(list(argv))
         return code, stdout.getvalue()
 
+    def run_cli_err(self, *argv):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            with contextlib.redirect_stderr(stderr):
+                code = stignore.main(list(argv))
+        return code, stdout.getvalue(), stderr.getvalue()
+
     def test_creates_file_with_patterns(self) -> None:
         code = self.run_merge(["node_modules", "/.artifact"])
         self.assertEqual(code, 0)
@@ -309,6 +316,190 @@ class StignoreMergeTests(unittest.TestCase):
             stignore.expand_alias_patterns([logical], str(projects)),
             [logical, "/auto-hub/_scripts"],
         )
+
+    def test_absolute_dangling_alias_with_projects_component_remaps(
+        self,
+    ) -> None:
+        projects = self.root / "Projects"
+        (projects / "auto-hub" / "_configs").mkdir(parents=True)
+        (projects / "auto-hub" / "_configs" / "Main.yml").write_text(
+            "key: value\n", encoding="utf-8"
+        )
+        alias_root = projects / "--professional" / "Rutube__"
+        alias_root.mkdir(parents=True)
+        os.symlink(
+            "/Users/example/Projects/auto-hub", alias_root / "AutoHub"
+        )
+        logical = "/--professional/Rutube__/AutoHub/_configs/Main.yml"
+        code, out, err = self.run_cli_err(
+            "--file", str(self.target), "--pattern", logical,
+            "--projects-root", str(projects), "--dry-run",
+        )
+        self.assertEqual(code, 0)
+        self.assertIn("1 logical, 1 real (0 base)", err)
+        self.assertIn("alias remapped:", err)
+        self.assertIn("WOULD APPEND /auto-hub/_configs/Main.yml", out)
+
+    def test_absolute_dangling_alias_with_trailing_slash_remaps(
+        self,
+    ) -> None:
+        projects = self.root / "Projects"
+        (projects / "auto-hub" / "_configs").mkdir(parents=True)
+        (projects / "auto-hub" / "_configs" / "Main.yml").write_text(
+            "key: value\n", encoding="utf-8"
+        )
+        alias_root = projects / "--professional" / "Rutube__"
+        alias_root.mkdir(parents=True)
+        os.symlink(
+            "/Users/example/Projects/auto-hub/", alias_root / "AutoHub"
+        )
+        logical = "/--professional/Rutube__/AutoHub/_configs/Main.yml"
+        code, out, err = self.run_cli_err(
+            "--file", str(self.target), "--pattern", logical,
+            "--projects-root", str(projects), "--dry-run",
+        )
+        self.assertEqual(code, 0)
+        self.assertIn("1 logical, 1 real (0 base)", err)
+        self.assertIn("alias remapped:", err)
+        self.assertIn("WOULD APPEND /auto-hub/_configs/Main.yml", out)
+
+    def test_absolute_dangling_alias_without_match_does_not_remap(
+        self,
+    ) -> None:
+        projects = self.root / "Projects"
+        alias_root = projects / "--professional" / "Rutube__"
+        alias_root.mkdir(parents=True)
+        os.symlink(
+            "/Users/example/Other/auto-hub", alias_root / "AutoHub"
+        )
+        logical = "/--professional/Rutube__/AutoHub/_configs/Main.yml"
+        code, out, err = self.run_cli_err(
+            "--file", str(self.target), "--pattern", logical,
+            "--projects-root", str(projects), "--dry-run",
+        )
+        self.assertEqual(code, 0)
+        self.assertIn("0 real", err)
+        self.assertIn("WARNING alias does not resolve inside", err)
+        self.assertNotIn("alias remapped:", err)
+        self.assertNotIn("/auto-hub/_configs/Main.yml", out)
+
+    def test_absolute_alias_that_exists_resolves_without_remap(
+        self,
+    ) -> None:
+        projects = self.root / "cream" / "Projects"
+        real = projects / "auto-hub"
+        (real / "_configs").mkdir(parents=True)
+        (real / "_configs" / "Main.yml").write_text(
+            "key: value\n", encoding="utf-8"
+        )
+        alias_root = projects / "--professional" / "Rutube__"
+        alias_root.mkdir(parents=True)
+        os.symlink(str(real), alias_root / "AutoHub")
+        logical = "/--professional/Rutube__/AutoHub/_configs/Main.yml"
+        code, out, err = self.run_cli_err(
+            "--file", str(self.target), "--pattern", logical,
+            "--projects-root", str(projects), "--dry-run",
+        )
+        self.assertEqual(code, 0)
+        self.assertIn("1 logical, 1 real (0 base)", err)
+        self.assertNotIn("alias remapped:", err)
+        self.assertIn("WOULD APPEND /auto-hub/_configs/Main.yml", out)
+
+    def test_relative_alias_does_not_trigger_remap(self) -> None:
+        projects = self.make_alias_fixture()
+        logical = "/--professional/Rutube__/AutoHub/_configs/Main.yml"
+        code, out, err = self.run_cli_err(
+            "--file", str(self.target), "--pattern", logical,
+            "--projects-root", str(projects), "--dry-run",
+        )
+        self.assertEqual(code, 0)
+        self.assertIn("/auto-hub/_configs/Main.yml", out)
+        self.assertNotIn("alias remapped:", err)
+
+    # --- diagnostics ----------------------------------------------------------
+
+    def test_classify_parent_inside_for_absent_path(self) -> None:
+        projects = self.root / "Projects"
+        projects.mkdir()
+        path = str(projects / "new" / "file")
+        self.assertEqual(
+            stignore.classify_parent(path, str(projects)), "inside"
+        )
+
+    def test_summary_reports_real_variant(self) -> None:
+        projects = self.make_alias_fixture()
+        logical = "/--professional/Rutube__/AutoHub/_configs/Main.yml"
+        code, _out, err = self.run_cli_err(
+            "--file", str(self.target), "--pattern", logical,
+            "--projects-root", str(projects), "--dry-run",
+        )
+        self.assertEqual(code, 0)
+        self.assertIn(
+            "stignore: 1 logical, 1 real (0 base), file=", err
+        )
+        self.assertNotIn("WARNING", err)
+
+    def test_dangling_absolute_alias_warns(self) -> None:
+        projects = self.root / "Projects"
+        alias_root = projects / "--professional" / "Rutube__"
+        alias_root.mkdir(parents=True)
+        target = "/Users/example/Projects/--professional/Rutube__/AutoHub"
+        os.symlink(target, alias_root / "AutoHub")
+        logical = "/--professional/Rutube__/AutoHub/_scripts"
+        code, _out, err = self.run_cli_err(
+            "--file", str(self.target), "--pattern", logical,
+            "--projects-root", str(projects), "--dry-run",
+        )
+        self.assertEqual(code, 0)
+        self.assertIn(
+            "stignore: 1 logical, 0 real (0 base), file=", err
+        )
+        self.assertIn("WARNING alias does not resolve inside", err)
+        self.assertIn("/--professional/Rutube__/AutoHub", err)
+        self.assertIn(target, err)
+
+    def test_relative_alias_escaping_root_warns(self) -> None:
+        projects = self.root / "Projects"
+        outside = self.root / "outside" / "hub"
+        (outside / "_scripts").mkdir(parents=True)
+        alias_root = projects / "--professional" / "Rutube__"
+        alias_root.mkdir(parents=True)
+        os.symlink("../../../outside/hub", alias_root / "AutoHub")
+        logical = "/--professional/Rutube__/AutoHub/_scripts"
+        code, _out, err = self.run_cli_err(
+            "--file", str(self.target), "--pattern", logical,
+            "--projects-root", str(projects), "--dry-run",
+        )
+        self.assertEqual(code, 0)
+        self.assertIn("0 real", err)
+        self.assertIn("WARNING alias does not resolve inside", err)
+        self.assertIn(str(outside), err)
+
+    def test_quiet_suppresses_summary_and_warnings(self) -> None:
+        projects = self.root / "Projects"
+        alias_root = projects / "--professional" / "Rutube__"
+        alias_root.mkdir(parents=True)
+        os.symlink(
+            "/Users/example/Projects/--professional/Rutube__/AutoHub",
+            alias_root / "AutoHub",
+        )
+        logical = "/--professional/Rutube__/AutoHub/_scripts"
+        code, _out, err = self.run_cli_err(
+            "--file", str(self.target), "--pattern", logical,
+            "--projects-root", str(projects), "--dry-run", "--quiet",
+        )
+        self.assertEqual(code, 0)
+        self.assertNotIn("stignore:", err)
+        self.assertNotIn("WARNING", err)
+
+    def test_quiet_does_not_suppress_check_missing(self) -> None:
+        self.target.write_text("node_modules\n", encoding="utf-8")
+        code, out, _err = self.run_cli_err(
+            "--file", str(self.target), "--pattern", "/.artifact",
+            "--check", "--quiet",
+        )
+        self.assertEqual(code, 1)
+        self.assertIn("MISSING /.artifact", out)
 
     def test_check_and_dry_run_use_expanded_list(self) -> None:
         projects = self.make_alias_fixture()

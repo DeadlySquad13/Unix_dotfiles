@@ -1,0 +1,3879 @@
+issue:
+  types:
+    - id: "10600"
+      name: "\u0417\u0430\u0434\u0430\u0447\u0430"
+      subtask: false
+    - id: "13512"
+      name: "\u0414\u0430\u0448\u0431\u043e\u0440\u0434"
+      subtask: false
+    - id: "13513"
+      name: "\u042d\u043a\u0441\u043f\u0435\u0440\u0438\u043c\u0435\u043d\u0442"
+      subtask: false
+    - id: "13514"
+      name: "\u0420\u0430\u0437\u043c\u0435\u0442\u043a\u0430"
+      subtask: false
+    - id: "10001"
+      name: "Epic"
+      subtask: false
+    - id: "10601"
+      name: "\u041f\u043e\u0434\u0437\u0430\u0434\u0430\u0447\u0430"
+      subtask: true
+    - id: "10602"
+      name: "\u041e\u0448\u0438\u0431\u043a\u0430"
+      subtask: false
+    - id: "13106"
+      name: "\u0421\u0430\u0431\u0431\u0430\u0433"
+      subtask: true
+    - id: "10800"
+      name: "Feature"
+      subtask: false
+    - id: "11803"
+      name: "Research"
+      subtask: false
+  fields:
+    custom:
+      - name: "\u0421\u0432\u044f\u0437\u044c \u0441 \u0410\u0440\u0445\u041a\u043e\u043c"
+        key: "customfield_12800"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "Deadline"
+        key: "customfield_12802"
+        schema:
+          datatype: "date"
+      - name: "\u0422\u0438\u043f \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u044f"
+        key: "customfield_12801"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u0442\u043a\u0430\u0437\u0430\u043d\u043e"
+        key: "customfield_12804"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0421\u043f\u0438\u0441\u043e\u043a \u0441\u043e\u0433\u043b\u0430\u0441\u0443\u044e\u0449\u0438\u0445"
+        key: "customfield_12803"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0412\u0438\u0434 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430"
+        key: "customfield_12806"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u043b\u043e\u0436\u043d\u043e\u0441\u0442\u044c"
+        key: "customfield_12805"
+        schema:
+          datatype: "option"
+      - name: "\u0423\u0442\u043e\u0447\u043d\u0435\u043d\u0438\u0435"
+        key: "customfield_12808"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u0435"
+        key: "customfield_12807"
+        schema:
+          datatype: "any"
+      - name: "\u041f\u0440\u0435\u0434\u043c\u0435\u0442 \u0437\u0430\u0434\u0430\u0447\u0438 \u0432 \u0440\u0430\u0431\u043e\u0442\u0435"
+        key: "customfield_12809"
+        schema:
+          datatype: "option"
+      - name: "Account"
+        key: "customfield_11700"
+        schema:
+          datatype: "account"
+      - name: "\u0420\u043e\u043b\u044c \u0432 \u043a\u043e\u043c\u0430\u043d\u0434\u0435"
+        key: "customfield_11702"
+        schema:
+          datatype: "string"
+      - name: "Team"
+        key: "customfield_11701"
+        schema:
+          datatype: "team"
+      - name: "\u0418\u0442\u0435\u0440\u0430\u0446\u0438\u044f"
+        key: "customfield_11703"
+        schema:
+          datatype: "string"
+      - name: "Development"
+        key: "customfield_10600"
+        schema:
+          datatype: "any"
+      - name: "\u0414\u043e\u0441\u0442\u0443\u043f \u043a \u0437\u0430\u043f\u0440\u043e\u0441\u0443"
+        key: "customfield_11911"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0414\u0430\u0442\u0430 \u041d\u0430\u0447\u0430\u043b\u0430"
+        key: "customfield_11913"
+        schema:
+          datatype: "date"
+      - name: "Previous Assignee"
+        key: "customfield_11912"
+        schema:
+          datatype: "user"
+      - name: "\u0414\u0430\u0442\u0430 \u041e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u044f"
+        key: "customfield_11914"
+        schema:
+          datatype: "date"
+      - name: "\u041a\u043b\u0430\u0441\u0441\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440 \u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u044f"
+        key: "customfield_11900"
+        schema:
+          datatype: "option-with-child"
+      - name: "\u041a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u043f\u0440\u043e\u0445\u043e\u0436\u0434\u0435\u043d\u0438\u0439"
+        key: "customfield_11902"
+        schema:
+          datatype: "number"
+      - name: "Email"
+        key: "customfield_11901"
+        schema:
+          datatype: "string"
+      - name: "\u0428\u0430\u0431\u043b\u043e\u043d \u043e\u0442\u0432\u0435\u0442\u043e\u0432"
+        key: "customfield_11904"
+        schema:
+          datatype: "option"
+      - name: "Sender Name"
+        key: "customfield_11903"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439"
+        key: "customfield_11906"
+        schema:
+          datatype: "user"
+      - name: "\u042d\u0441\u043a\u0430\u043b\u0438\u0440\u043e\u0432\u0430\u0442\u044c"
+        key: "customfield_11905"
+        schema:
+          datatype: "option"
+      - name: "\u0424\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0434\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f \u0440\u0435\u0448\u0435\u043d\u0438\u044f"
+        key: "customfield_11907"
+        schema:
+          datatype: "datetime"
+      - name: "Last Comment"
+        key: "customfield_11909"
+        schema:
+          datatype: "any"
+      - name: "\u0426\u0438\u0444\u0440\u043e\u0432\u043e\u0439 \u0430\u043a\u0442\u0438\u0432"
+        key: "customfield_15022"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0410\u043a\u0446\u0438\u044f"
+        key: "customfield_15020"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "Assignee team"
+        key: "customfield_15021"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "Story Points"
+        key: "customfield_10800"
+        schema:
+          datatype: "number"
+      - name: "\u041f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0438\u0439 \u0441\u0440\u043e\u043a \u0438\u0441\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f"
+        key: "customfield_15011"
+        schema:
+          datatype: "date"
+      - name: "External issue ID"
+        key: "customfield_16100"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u043e\u0433\u043d\u043e\u0437\u0438\u0440\u0443\u0435\u043c\u044b\u0439 \u0440\u0435\u043b\u0438\u0437 \u0411\u0435\u043a"
+        key: "customfield_15012"
+        schema:
+          datatype: "date"
+      - name: "\u041d\u0435 \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u043e \u043d\u0430"
+        key: "customfield_15010"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0436\u0438\u0434\u0430\u0435\u043c\u044b\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442"
+        key: "customfield_15015"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u043b\u0430\u043d"
+        key: "customfield_15016"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043b\u044e\u0447\u0435\u0432\u0430\u044f \u043c\u0435\u0442\u0440\u0438\u043a\u0430"
+        key: "customfield_15013"
+        schema:
+          datatype: "string"
+      - name: "\u041c\u0435\u0442\u0440\u0438\u043a\u0430, \u043d\u0430 \u043a\u043e\u0442\u043e\u0440\u0443\u044e \u0432\u043b\u0438\u044f\u0435\u043c"
+        key: "customfield_15014"
+        schema:
+          datatype: "string"
+      - name: "\u0424\u0430\u043a\u0442"
+        key: "customfield_15017"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15018"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u0430\u0432\u043e\u0432\u0430\u044f \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f \u0441\u0430\u0439\u0442\u0430 RUTUBE \u0438 \u0421\u0430\u0442\u0435\u043b\u0438\u0442\u043e\u0432"
+        key: "customfield_13740"
+        schema:
+          datatype: "option"
+      - name: "\u0410\u043a\u0442\u0443\u0430\u043b\u0438\u0437\u0438\u0440\u0443\u0435\u043c\u044b\u0439 \u0432\u043e\u043f\u0440\u043e\u0441"
+        key: "customfield_12411"
+        schema:
+          datatype: "string"
+      - name: "\u0418\u0441\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c."
+        key: "customfield_13500"
+        schema:
+          datatype: "user"
+      - name: "\u0421\u0443\u0434\u0435\u0431\u043d\u0430\u044f \u0440\u0430\u0431\u043e\u0442\u0430"
+        key: "customfield_13742"
+        schema:
+          datatype: "option"
+      - name: "\u041d\u0430\u0438\u043c\u0435\u043d\u043e\u0432\u0430\u043d\u0438\u0435 \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f"
+        key: "customfield_12410"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u0435\u0442\u0435\u043d\u0437\u0438\u043e\u043d\u043d\u0430\u044f \u0440\u0430\u0431\u043e\u0442\u0430"
+        key: "customfield_13741"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u0430\u0440\u0442\u043d\u0435\u0440\u0441\u043a\u0430\u044f \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0430 RUTUBE"
+        key: "customfield_13744"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u044b"
+        key: "customfield_14830"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0443"
+        key: "customfield_12413"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043b\u0438\u0435\u043d\u0442\u0441\u043a\u0438\u0439 \u0441\u0435\u0440\u0432\u0438\u0441 \u0438 \u043c\u043e\u0434\u0435\u0440\u0430\u0446\u0438\u044f"
+        key: "customfield_13743"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u043e\u0447\u0442\u0430 \u0441\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u043a\u0430"
+        key: "customfield_12412"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0438\u043f \u0440\u0430\u0437\u043c\u0435\u0442\u043a\u0438"
+        key: "customfield_14831"
+        schema:
+          datatype: "option"
+      - name: "DoR \u0434\u043b\u044f \u0410\u043d\u0430\u043b\u0438\u0437 \u0433\u043e\u0442\u043e\u0432"
+        key: "customfield_13735"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "Stream"
+        key: "customfield_14825"
+        schema:
+          datatype: "option"
+      - name: "\u0424\u0418\u041e \u0441\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u043a\u0430"
+        key: "customfield_12404"
+        schema:
+          datatype: "string"
+      - name: "DoR \u0434\u043b\u044f \u0434\u0435\u043a\u043e\u043c\u043f\u043e\u0437\u0438\u0446\u0438\u0438"
+        key: "customfield_13734"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u0442\u0438\u043a\u0435\u0442"
+        key: "customfield_12403"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0438\u043f \u0437\u0430\u043f\u0440\u043e\u0441\u0430"
+        key: "customfield_14826"
+        schema:
+          datatype: "option"
+      - name: "DoR \u0434\u043b\u044f \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0438"
+        key: "customfield_13737"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "Platform"
+        key: "customfield_14823"
+        schema:
+          datatype: "option"
+      - name: "\u0414\u0430\u0442\u0430 \u043d\u0430\u0447\u0430\u043b\u0430 \u043e\u0431\u0443\u0447\u0435\u043d\u0438\u044f"
+        key: "customfield_12406"
+        schema:
+          datatype: "date"
+      - name: "DoR \u0434\u043b\u044f \u0433\u043e\u0442\u043e\u0432\u043e \u043a \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0435"
+        key: "customfield_13736"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0430 \u043e\u0431\u0443\u0447\u0435\u043d\u0438\u044f"
+        key: "customfield_12405"
+        schema:
+          datatype: "string"
+      - name: "\u0420\u0435\u0432\u044c\u044e\u0435\u0440"
+        key: "customfield_14824"
+        schema:
+          datatype: "user"
+      - name: "DoR \u0434\u043b\u044f \u0430\u043d\u0430\u043b\u0438\u0437\u0430"
+        key: "customfield_13739"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0416\u0435\u043b\u0430\u0435\u043c\u0430\u044f \u0434\u0430\u0442\u0430 \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f"
+        key: "customfield_12408"
+        schema:
+          datatype: "date"
+      - name: "DoR \u0434\u043b\u044f \u0434\u0438\u0437\u0430\u0439\u043d\u0430"
+        key: "customfield_13738"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0414\u0430\u0442\u0430 \u043d\u0430\u0447\u0430\u043b\u0430 \u043e\u043d\u0431\u043e\u0440\u0434\u0438\u043d\u0433\u0430"
+        key: "customfield_12407"
+        schema:
+          datatype: "date"
+      - name: "\u0412\u0435\u043d\u0434\u043e\u0440"
+        key: "customfield_14827"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u043a"
+        key: "customfield_12409"
+        schema:
+          datatype: "user"
+      - name: "DoR \u0434\u043b\u044f \u041f\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430 \u0433\u043e\u0442\u043e\u0432\u0430"
+        key: "customfield_13731"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041f\u0440\u0435\u0434\u043c\u0435\u0442"
+        key: "customfield_12400"
+        schema:
+          datatype: "option"
+      - name: "\u0422\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u0441\u0438\u0441\u0442\u0435\u043c\u043d\u044b\u0439 \u0430\u043d\u0430\u043b\u0438\u0437"
+        key: "customfield_14821"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041d\u043e\u0432\u044b\u0439 \u0434\u043e\u0441\u0442\u0443\u043f"
+        key: "customfield_13730"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0442 \u043a\u043e\u0433\u043e \u043d\u0443\u0436\u043d\u0430 \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f"
+        key: "customfield_14822"
+        schema:
+          datatype: "option"
+      - name: "DoR \u0434\u043b\u044f \u0433\u043e\u0442\u043e\u0432\u043e \u043a \u0430\u043d\u0430\u043b\u0438\u0437\u0443"
+        key: "customfield_13733"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0422\u0435\u043c\u0430 \u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u044f"
+        key: "customfield_12402"
+        schema:
+          datatype: "string"
+      - name: "CPA"
+        key: "customfield_14820"
+        schema:
+          datatype: "string"
+      - name: "LAWDEP - \u041f\u0440\u0430\u0432\u043e\u0432\u0430\u044f \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f \u0441\u0430\u0439\u0442\u0430"
+        key: "customfield_13732"
+        schema:
+          datatype: "string"
+      - name: "\u0416\u0435\u043b\u0430\u0435\u043c\u0430\u044f \u0434\u0430\u0442\u0430 \u0433\u043e\u0442\u043e\u0432\u043d\u043e\u0441\u0442\u0438"
+        key: "customfield_12401"
+        schema:
+          datatype: "date"
+      - name: "External issue ID"
+        key: "customfield_15903"
+        schema:
+          datatype: "string"
+      - name: "LAWTEST Text"
+        key: "customfield_13724"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u043e\u043c\u0435\u0440 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0430"
+        key: "customfield_14814"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15904"
+        schema:
+          datatype: "string"
+      - name: "ID \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f/\u043a\u0430\u043d\u0430\u043b\u0430"
+        key: "customfield_14815"
+        schema:
+          datatype: "string"
+      - name: "LAWTEST Select"
+        key: "customfield_13723"
+        schema:
+          datatype: "option"
+      - name: "External issue ID"
+        key: "customfield_15901"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u0438\u0434 \u044d\u043f\u0438\u043a\u0430"
+        key: "customfield_14812"
+        schema:
+          datatype: "option"
+      - name: "External issue ID"
+        key: "customfield_15902"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u0441 \u0440\u0435\u043a\u043b\u0430\u043c\u043e\u0439"
+        key: "customfield_13725"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u0430\u0439\u043f\u043b\u0430\u0439\u043d"
+        key: "customfield_14813"
+        schema:
+          datatype: "string"
+      - name: "\u0417\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u0434\u043b\u044f LAWDEP"
+        key: "customfield_13728"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0431\u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u0435 \u0432\u044b\u0434\u0430\u0447\u0438 \u0434\u043e\u0441\u0442\u0443\u043f\u0430"
+        key: "customfield_15907"
+        schema:
+          datatype: "string"
+      - name: "CPM"
+        key: "customfield_14819"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15908"
+        schema:
+          datatype: "string"
+      - name: "LAWDEP - \u0417\u0430\u043f\u0440\u043e\u0441 \u043a\u043e\u0440\u043f\u043e\u0440\u0430\u0442\u0438\u0432\u043d\u044b\u0445 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u043e\u0432"
+        key: "customfield_13727"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0430\u0442\u0430 \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u0438\u044f \u0437\u0430\u043f\u0440\u043e\u0441\u0430"
+        key: "customfield_14816"
+        schema:
+          datatype: "date"
+      - name: "\u041d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u044d\u043f\u0438\u043a\u0430"
+        key: "customfield_15905"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u043e\u043c\u043f\u043e\u043d\u0435\u043d\u0442\u044b \u044d\u043f\u0438\u043a\u0430"
+        key: "customfield_15906"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0422\u0438\u043f \u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u044f"
+        key: "customfield_14817"
+        schema:
+          datatype: "option"
+      - name: "\u0417\u0430\u0432\u0435\u0440\u0438\u0442\u0435\u043b\u0438"
+        key: "customfield_13720"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0427\u0442\u043e \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c"
+        key: "customfield_14810"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15900"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u0440\u0435\u043c\u044f \u0434\u043e \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u043e\u0442\u043a\u043b\u0438\u043a\u0430"
+        key: "customfield_13722"
+        schema:
+          datatype: "sd-servicelevelagreement"
+      - name: "\u041e\u0446\u0435\u043d\u043a\u0430 QA"
+        key: "customfield_11301"
+        schema:
+          datatype: "string"
+      - name: "Merge Request"
+        key: "customfield_11302"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u0440\u0435\u043c\u044f \u0434\u043e \u0440\u0435\u0448\u0435\u043d\u0438\u044f"
+        key: "customfield_13721"
+        schema:
+          datatype: "sd-servicelevelagreement"
+      - name: "Designer"
+        key: "customfield_13713"
+        schema:
+          datatype: "user"
+      - name: "QA"
+        key: "customfield_10203"
+        schema:
+          datatype: "user"
+      - name: "\u041a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b \u0441\u0442\u043e\u0440\u043e\u043d\u044b \u0411"
+        key: "customfield_14803"
+        schema:
+          datatype: "string"
+      - name: "\u0418\u043d\u0432\u0435\u043d\u0442\u0430\u0440\u043d\u044b\u0439 \u043d\u043e\u043c\u0435\u0440 2"
+        key: "customfield_13712"
+        schema:
+          datatype: "string"
+      - name: "\u0420\u0430\u0437\u044a\u0451\u043c \u043d\u0430 \u0441\u0442\u043e\u0440\u043e\u043d\u0435 \u0410"
+        key: "customfield_14804"
+        schema:
+          datatype: "option"
+      - name: "\u0415\u0440\u0438\u0434"
+        key: "customfield_14801"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u043e\u043c\u043f\u043b\u0435\u043a\u0442\u0443\u044e\u0449\u0438\u0435"
+        key: "customfield_13715"
+        schema:
+          datatype: "any"
+      - name: "Editor"
+        key: "customfield_13714"
+        schema:
+          datatype: "user"
+      - name: "\u041a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b \u0441\u0442\u043e\u0440\u043e\u043d\u044b \u0410"
+        key: "customfield_14802"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0435\u043f\u0430\u0440\u0442\u0430\u043c\u0435\u043d\u0442 (LAWDEP)"
+        key: "customfield_13717"
+        schema:
+          datatype: "option"
+      - name: "\u0410\u0434\u0440\u0435\u0441 \u0432\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f"
+        key: "customfield_14808"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435"
+        key: "customfield_13716"
+        schema:
+          datatype: "any"
+      - name: "\u0414\u0435\u043f\u0430\u0440\u0442\u0430\u043c\u0435\u043d\u0442 (\u0441\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a)"
+        key: "customfield_13719"
+        schema:
+          datatype: "any"
+      - name: "\u0420\u0430\u0437\u044a\u0451\u043c \u043d\u0430 \u0441\u0442\u043e\u0440\u043e\u043d\u0435 \u0411"
+        key: "customfield_14805"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u0432\u043e\u043b\u043e\u043a\u043e\u043d"
+        key: "customfield_14806"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u0446\u0435\u043d\u043a\u0430 \u0432\u0430\u0436\u043d\u043e\u0441\u0442\u0438 \u0444\u0438\u0447\u0438 \u0434\u043b\u044f \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f"
+        key: "customfield_13718"
+        schema:
+          datatype: "option"
+      - name: "Reviewers"
+        key: "customfield_14809"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "Analyst"
+        key: "customfield_12620"
+        schema:
+          datatype: "user"
+      - name: "\u0414\u043e\u0441\u0442\u0443\u043f \u0434\u043b\u044f"
+        key: "customfield_14800"
+        schema:
+          datatype: "user"
+      - name: "\u0418\u043d\u0432\u0435\u043d\u0442\u0430\u0440\u043d\u044b\u0439 \u043d\u043e\u043c\u0435\u0440 1"
+        key: "customfield_13711"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0435\u043e\u0431\u0445\u043e\u0434\u0438\u043c\u043e \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u0435 \u0424\u0438\u043d \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u0435\u0440\u0430"
+        key: "customfield_12621"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0421\u0435\u0440\u0438\u0439\u043d\u044b\u0439 \u043d\u043e\u043c\u0435\u0440 2"
+        key: "customfield_13710"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u0438\u0434"
+        key: "customfield_13702"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f \u0442\u0438\u043a\u0435\u0442\u0430"
+        key: "customfield_12613"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u0430\u043d\u0430\u043b \u043a\u043e\u043c\u043c\u0443\u043d\u0438\u043a\u0430\u0446\u0438\u0438"
+        key: "customfield_13943"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0420\u0435\u0437\u0435\u0440\u0432\u043d\u043e\u0435 \u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435"
+        key: "customfield_13701"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0430\u0438\u043c\u0435\u043d\u043e\u0432\u0430\u043d\u0438\u0435 \u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0442\u0443\u044e\u0449\u0438\u0445"
+        key: "customfield_13704"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0430\u0438\u043c\u0435\u043d\u043e\u0432\u0430\u043d\u0438\u0435 \u0441\u0435\u0440\u0432\u0435\u0440\u043d\u043e\u0433\u043e \u043e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u044f"
+        key: "customfield_13703"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u0438\u0447\u0438\u043d\u0430 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0438"
+        key: "customfield_13706"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u0440\u043e\u0434\u0443\u043a\u0442 \u0438 os"
+        key: "customfield_12617"
+        schema:
+          datatype: "option-with-child"
+      - name: "Notes"
+        key: "customfield_12616"
+        schema:
+          datatype: "string"
+      - name: "\u0418\u043d\u0432\u0435\u043d\u0442\u0430\u0440\u043d\u044b\u0439 \u043d\u043e\u043c\u0435\u0440"
+        key: "customfield_13705"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u043e\u043c\u0435\u043d\u043a\u043b\u0430\u0442\u0443\u0440\u043d\u044b\u0439 \u043d\u043e\u043c\u0435\u0440 \u0438\u0437 1\u0421"
+        key: "customfield_13708"
+        schema:
+          datatype: "string"
+      - name: "\u0420\u0430\u0437\u043c\u043e\u0440\u043e\u0437\u0438\u0442\u044c"
+        key: "customfield_12619"
+        schema:
+          datatype: "datetime"
+      - name: "Approve-data"
+        key: "customfield_12618"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0431\u0449\u0435\u0435 \u043a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e"
+        key: "customfield_13707"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0435\u0440\u0438\u0439\u043d\u044b\u0439 \u043d\u043e\u043c\u0435\u0440 1"
+        key: "customfield_13709"
+        schema:
+          datatype: "string"
+      - name: "Gitlab URL \u043d\u0430 \u0433\u0440\u0443\u043f\u043f\u044b"
+        key: "customfield_13942"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u0440\u043e\u0441\u0441\u0438\u0440\u043e\u0432\u043a\u0438 (\u0441\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a)"
+        key: "customfield_13700"
+        schema:
+          datatype: "any"
+      - name: "Gitlab URL \u043d\u0430 \u043f\u0440\u043e\u0435\u043a\u0442\u044b"
+        key: "customfield_13941"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0445 \u0437\u0430\u0434\u0430\u0447 2L"
+        key: "customfield_12610"
+        schema:
+          datatype: "number"
+      - name: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f - \u0410\u043d\u0430\u043b\u0438\u0437"
+        key: "customfield_13933"
+        schema:
+          datatype: "date"
+      - name: "\u041a\u043e\u043d\u0442\u0430\u043a\u0442\u044b \u0441\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u043a\u0430"
+        key: "customfield_12602"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f - \u0413\u043e\u0442\u043e\u0432\u043e \u043a \u0430\u043d\u0430\u043b\u0438\u0437\u0443"
+        key: "customfield_13932"
+        schema:
+          datatype: "date"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430"
+        key: "customfield_12601"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f - \u0413\u043e\u0442\u043e\u0432\u043e \u043a \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0435"
+        key: "customfield_13935"
+        schema:
+          datatype: "date"
+      - name: "\u041e\u0446\u0435\u043d\u043a\u0430 \u043e\u0442 \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0438"
+        key: "customfield_12604"
+        schema:
+          datatype: "number"
+      - name: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f - \u0414\u0435\u043a\u043e\u043c\u043f\u043e\u0437\u0438\u0446\u0438\u044f"
+        key: "customfield_13934"
+        schema:
+          datatype: "date"
+      - name: "\u041e\u0446\u0435\u043d\u043a\u0430 \u043e\u0442 \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f"
+        key: "customfield_12603"
+        schema:
+          datatype: "number"
+      - name: "Developer"
+        key: "customfield_12606"
+        schema:
+          datatype: "user"
+      - name: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f - \u0422\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435"
+        key: "customfield_13937"
+        schema:
+          datatype: "date"
+      - name: "Project manager"
+        key: "customfield_12605"
+        schema:
+          datatype: "user"
+      - name: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f - \u0420\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0430"
+        key: "customfield_13936"
+        schema:
+          datatype: "date"
+      - name: "\u0423\u0440\u043e\u0432\u0435\u043d\u044c \u0434\u043e\u0441\u0442\u0443\u043f\u0430 rancher - dev"
+        key: "customfield_13939"
+        schema:
+          datatype: "option"
+      - name: "rancher - dev"
+        key: "customfield_13938"
+        schema:
+          datatype: "option"
+      - name: "Previous Status"
+        key: "customfield_12609"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u0438\u0434 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u0430"
+        key: "customfield_12600"
+        schema:
+          datatype: "option"
+      - name: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f - \u0414\u0438\u0437\u0430\u0439\u043d"
+        key: "customfield_13931"
+        schema:
+          datatype: "date"
+      - name: "Risk consequence"
+        key: "customfield_11510"
+        schema:
+          datatype: "option"
+      - name: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f - \u041f\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430"
+        key: "customfield_13930"
+        schema:
+          datatype: "date"
+      - name: "End Date [Gantt]"
+        key: "customfield_11502"
+        schema:
+          datatype: "datetime"
+      - name: "\u041f\u0435\u0440\u0438\u043e\u0434 \u0430\u043f\u0435\u043b\u043b\u044f\u0446\u0438\u0438"
+        key: "customfield_13922"
+        schema:
+          datatype: "option"
+      - name: "Start Date [Gantt]"
+        key: "customfield_11501"
+        schema:
+          datatype: "datetime"
+      - name: "\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u0430\u043f\u0435\u043b\u043b\u044f\u0446\u0438\u0438"
+        key: "customfield_13921"
+        schema:
+          datatype: "option"
+      - name: "End date"
+        key: "customfield_11504"
+        schema:
+          datatype: "date"
+      - name: "\u0426\u0435\u043b\u044c"
+        key: "customfield_13924"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "Start date"
+        key: "customfield_11503"
+        schema:
+          datatype: "date"
+      - name: "\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u043e \u043b\u0438\u0434\u043e\u043c"
+        key: "customfield_13923"
+        schema:
+          datatype: "option"
+      - name: "Baseline end date"
+        key: "customfield_11506"
+        schema:
+          datatype: "date"
+      - name: "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u043a\u0440\u0438\u0442\u0435\u0440\u0438\u0435\u0432 \u0426\u0410"
+        key: "customfield_13926"
+        schema:
+          datatype: "string"
+      - name: "Baseline start date"
+        key: "customfield_11505"
+        schema:
+          datatype: "date"
+      - name: "\u0415\u0441\u0442\u044c \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0430 \u043a\u043b\u0438\u0435\u043d\u0442\u043e\u0432"
+        key: "customfield_13925"
+        schema:
+          datatype: "option"
+      - name: "Task progress"
+        key: "customfield_11508"
+        schema:
+          datatype: "number"
+      - name: "\u041f\u043e\u0440\u0442\u044b LF (leaf)"
+        key: "customfield_13928"
+        schema:
+          datatype: "string"
+      - name: "Task mode"
+        key: "customfield_11507"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u0442\u043e\u0439\u043a\u0430"
+        key: "customfield_13927"
+        schema:
+          datatype: "string"
+      - name: "Risk probability"
+        key: "customfield_11509"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u0440\u043e\u043a \u043e\u0442 \u0438\u0441\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044f"
+        key: "customfield_13929"
+        schema:
+          datatype: "date"
+      - name: "Duration [Gantt]"
+        key: "customfield_11500"
+        schema:
+          datatype: "number"
+      - name: "\u041e\u0441\u043f\u0430\u0440\u0438\u0432\u0430\u0435\u043c\u044b\u0439 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440"
+        key: "customfield_13920"
+        schema:
+          datatype: "option"
+      - name: "harbor.rutube.ru"
+        key: "customfield_13911"
+        schema:
+          datatype: "option"
+      - name: "Airflow"
+        key: "customfield_13910"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u042d\u0442\u0430\u043f\u044b"
+        key: "customfield_12821"
+        schema:
+          datatype: "any"
+      - name: "Compound Estimate"
+        key: "customfield_10403"
+        schema:
+          datatype: "string"
+      - name: "\u0423\u0440\u043e\u0432\u0435\u043d\u044c \u0434\u043e\u0441\u0442\u0443\u043f\u0430 \u043a harbor"
+        key: "customfield_13913"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "Total Remaining Estimate"
+        key: "customfield_10404"
+        schema:
+          datatype: "number"
+      - name: "\u0423\u0440\u043e\u0432\u0435\u043d\u044c \u0434\u043e\u0441\u0442\u0443\u043f\u0430 \u043a airflow"
+        key: "customfield_13912"
+        schema:
+          datatype: "option"
+      - name: "IPMI \u043a\u044d\u0448"
+        key: "customfield_13915"
+        schema:
+          datatype: "string"
+      - name: "IPMI MASK"
+        key: "customfield_13914"
+        schema:
+          datatype: "string"
+      - name: "IPMI GW"
+        key: "customfield_13917"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430\u0446\u0438\u044f"
+        key: "customfield_13918"
+        schema:
+          datatype: "option"
+      - name: "\u0412 \u043f\u0440\u043e\u0440\u0430\u0431\u043e\u0442\u043a\u0435"
+        key: "customfield_12811"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0422\u0438\u043c\u043b\u0438\u0434 \u0441\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u043a\u0430"
+        key: "customfield_13900"
+        schema:
+          datatype: "user"
+      - name: "\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u0437\u0430\u043f\u0440\u043e\u0441\u044b"
+        key: "customfield_12810"
+        schema:
+          datatype: "option"
+      - name: "\u0413\u043e\u0442\u043e\u0432\u043e"
+        key: "customfield_12813"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0423\u0440\u043e\u0432\u0435\u043d\u044c \u0434\u043e\u0441\u0442\u0443\u043f\u0430 \u043a \u043f\u0440\u043e\u0435\u043a\u0442\u0430\u043c"
+        key: "customfield_13902"
+        schema:
+          datatype: "option"
+      - name: "URL \u043f\u0440\u043e\u0435\u043a\u0442\u0430 \u0432 GITLAB"
+        key: "customfield_13901"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0433\u043e\u0442\u043e\u0432\u043d\u043e\u0441\u0442\u0438 \u043a \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0435"
+        key: "customfield_12812"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041f\u0440\u043e\u0440\u0430\u0431\u043e\u0442\u043a\u0430"
+        key: "customfield_12815"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0423\u0440\u043e\u0432\u0435\u043d\u044c \u0434\u043e\u0441\u0442\u0443\u043f\u0430 \u043a \u0433\u0440\u0443\u043f\u043f\u0430\u043c"
+        key: "customfield_13904"
+        schema:
+          datatype: "option"
+      - name: "URL \u0433\u0440\u0443\u043f\u043f\u044b \u0432 GITLAB, \u0433\u0434\u0435 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043f\u0440\u043e\u0435\u043a\u0442 \u0434\u043b\u044f \u0441\u0435\u0440\u0432\u0438\u0441\u0430"
+        key: "customfield_13903"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0442\u0440\u0438\u043c"
+        key: "customfield_12814"
+        schema:
+          datatype: "option"
+      - name: "Kubernetes"
+        key: "customfield_13906"
+        schema:
+          datatype: "option"
+      - name: "\u041d\u0430 \u043f\u0440\u0438\u0435\u043c\u043a\u0443 (DoD \u0434\u043b\u044f PO)"
+        key: "customfield_12817"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "Kibana"
+        key: "customfield_13905"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0412 \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0443 (DoR \u0434\u043b\u044f PO)"
+        key: "customfield_12816"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0414\u0440\u0443\u0433\u043e\u0435"
+        key: "customfield_13908"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0426\u0435\u043f\u043e\u0447\u043a\u0430 \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u044f"
+        key: "customfield_12819"
+        schema:
+          datatype: "option"
+      - name: "\u0423\u0440\u043e\u0432\u0435\u043d\u044c \u0434\u043e\u0441\u0442\u0443\u043f\u0430"
+        key: "customfield_13907"
+        schema:
+          datatype: "option"
+      - name: "\u0414\u043e\u0441\u0442\u0443\u043f \u043a ML \u043f\u043e SSH"
+        key: "customfield_13909"
+        schema:
+          datatype: "string"
+      - name: "Don'ts"
+        key: "customfield_13221"
+        schema:
+          datatype: "string"
+      - name: "Merged"
+        key: "customfield_15400"
+        schema:
+          datatype: "option"
+      - name: "Dos"
+        key: "customfield_13220"
+        schema:
+          datatype: "string"
+      - name: "environment"
+        key: "customfield_15401"
+        schema:
+          datatype: "option"
+      - name: "\u041d\u0443\u0436\u043d\u044b \u043b\u0438 \u0441\u043a\u0440\u0438\u043d\u0448\u043e\u0442\u044b \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043a\u0438?"
+        key: "customfield_13223"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u0430\u044f \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f."
+        key: "customfield_13222"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u0432\u0430\u0440\u0442\u0430\u043b"
+        key: "customfield_13225"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041f\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043b\u044c\u043d\u0430\u044f \u043e\u0446\u0435\u043d\u043a\u0430"
+        key: "customfield_15404"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0435\u043e\u0431\u0445\u043e\u0434\u0438\u043c \u043b\u0438 \u0434\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0439 \u0440\u0435\u043a\u0432\u0438\u0437\u0438\u0442 \u0434\u043b\u044f \u0431\u043b\u043e\u0433\u0435\u0440\u0430?"
+        key: "customfield_13224"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u0447\u0430\u0442"
+        key: "customfield_15405"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15402"
+        schema:
+          datatype: "string"
+      - name: "Speaker"
+        key: "customfield_13227"
+        schema:
+          datatype: "user"
+      - name: "External issue ID"
+        key: "customfield_15403"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u0437\u0430\u043f\u0440\u043e\u0441"
+        key: "customfield_13226"
+        schema:
+          datatype: "string"
+      - name: "\u0410\u0434\u0440\u0435\u0441 \u0432\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f \u0434\u043b\u044f \u041c\u043e\u0441\u043a\u0432\u044b"
+        key: "customfield_14308"
+        schema:
+          datatype: "option"
+      - name: "\u0424\u043e\u0440\u043c\u0430\u0442 \u0440\u0430\u0437\u043c\u0435\u0449\u0435\u043d\u0438\u044f"
+        key: "customfield_13218"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u0430\u044f \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f"
+        key: "customfield_13217"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0430\u0438\u043c\u0435\u043d\u043e\u0432\u0430\u043d\u0438\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\u0430"
+        key: "customfield_14309"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043e\u043c\u0430\u043d\u0434\u0430."
+        key: "customfield_14306"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0411\u043b\u043e\u0433\u0435\u0440\u044b, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0434\u043e\u043b\u0436\u043d\u044b \u0443\u0447\u0430\u0441\u0442\u0432\u043e\u0432\u0430\u0442\u044c \u0432 \u043f\u0440\u043e\u0435\u043a\u0442\u0435"
+        key: "customfield_13219"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0430\u0438\u043c\u0435\u043d\u043e\u0432\u0430\u043d\u0438\u0435 \u0438 \u0443\u0440\u043e\u0432\u0435\u043d\u044c \u0434\u043e\u0441\u0442\u0443\u043f\u0430 \u043a \u0431\u0430\u043a\u0435\u0442\u0443"
+        key: "customfield_14307"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0430\u0442\u044b \u043f\u0440\u043e\u0435\u043a\u0442\u0430"
+        key: "customfield_13210"
+        schema:
+          datatype: "string"
+      - name: "\u0418\u043d\u0442\u0435\u043b\u043b\u0435\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u0430\u044f \u0441\u043e\u0431\u0441\u0442\u0432\u0435\u043d\u043d\u043e\u0441\u0442\u044c"
+        key: "customfield_14300"
+        schema:
+          datatype: "option"
+      - name: "\u0420\u0435\u043a\u043b\u0430\u043c\u0430 I \u041f\u0440\u043e\u043c\u043e"
+        key: "customfield_14301"
+        schema:
+          datatype: "option"
+      - name: "\u041c\u0435\u0445\u0430\u043d\u0438\u043a\u0430 \u043f\u0440\u043e\u0435\u043a\u0442\u0430"
+        key: "customfield_13212"
+        schema:
+          datatype: "string"
+      - name: "\u0426\u0435\u043b\u044c \u043f\u0440\u043e\u0435\u043a\u0442\u0430"
+        key: "customfield_13211"
+        schema:
+          datatype: "string"
+      - name: "Minio"
+        key: "customfield_14304"
+        schema:
+          datatype: "option"
+      - name: "\u041c\u0435\u0445\u0430\u043d\u0438\u043a\u0430 \u0434\u043b\u044f \u0430\u043c\u0431\u0430\u0441\u0441\u0430\u0434\u043e\u0440\u0430"
+        key: "customfield_13214"
+        schema:
+          datatype: "string"
+      - name: "Sentry"
+        key: "customfield_14305"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u0440\u0435\u0434\u043f\u043e\u0447\u0442\u0435\u043d\u0438\u0435 \u043f\u043e \u0430\u043c\u0431\u0430\u0441\u0441\u0430\u0434\u043e\u0440\u0430\u043c"
+        key: "customfield_13213"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0435\u0440\u0441\u0434\u0430\u043d\u043d\u044b\u0435 \u0438 \u043a\u043e\u043d\u0444\u0438\u0434\u0435\u043d\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c"
+        key: "customfield_14302"
+        schema:
+          datatype: "option"
+      - name: "\u0424\u043e\u0440\u043c\u0430\u0442 \u043f\u0440\u043e\u0435\u043a\u0442\u0430"
+        key: "customfield_13216"
+        schema:
+          datatype: "string"
+      - name: "Product Analyst"
+        key: "customfield_14303"
+        schema:
+          datatype: "user"
+      - name: "\u0416\u0435\u043b\u0430\u0435\u043c\u044b\u0435 \u043e\u043f\u0446\u0438\u0438 \u0443 \u0430\u043c\u0431\u0430\u0441\u0441\u0430\u0434\u043e\u0440\u0430"
+        key: "customfield_13215"
+        schema:
+          datatype: "string"
+      - name: "\u0413\u043e\u0442\u043e\u0432\u043e (\u0438\u043d\u0438\u0446\u0438\u0430\u0442\u0438\u0432\u0430)"
+        key: "customfield_13207"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0412\u0438\u0434 \u0437\u0430\u043a\u0443\u043f\u043a\u0438"
+        key: "customfield_13206"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u0430"
+        key: "customfield_13209"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0435\u043e\u0431\u0445\u043e\u0434\u0438\u043c\u043e \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u0435 \u0440\u0443\u043a\u043e\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f"
+        key: "customfield_12110"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "Definition of Ready"
+        key: "customfield_12112"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u0440\u043e\u0431\u043b\u0435\u043c\u0430\u0442\u0438\u043a\u0430"
+        key: "customfield_13201"
+        schema:
+          datatype: "option"
+      - name: "Check-list"
+        key: "customfield_12111"
+        schema:
+          datatype: "array"
+          items: "any"
+      - name: "\u0420\u0435\u0432\u044c\u044e"
+        key: "customfield_13200"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0422\u0438\u043f \u0437\u0430\u0434\u0430\u0447\u0438"
+        key: "customfield_13203"
+        schema:
+          datatype: "option-with-child"
+      - name: "\u0422\u0438\u043f \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430"
+        key: "customfield_12114"
+        schema:
+          datatype: "option"
+      - name: "\u041c\u0435\u0441\u0442\u043e \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f"
+        key: "customfield_12113"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+        key: "customfield_13202"
+        schema:
+          datatype: "option"
+      - name: "\u0422\u0440\u0430\u043d\u0441\u043b\u044f\u0446\u0438\u044f"
+        key: "customfield_12116"
+        schema:
+          datatype: "datetime"
+      - name: "\u041a\u043e\u043d\u0442\u0430\u043a\u0442\u043d\u0430\u044f \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f"
+        key: "customfield_12115"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0430\u0442\u0430 \u043f\u0440\u0435\u0437\u0435\u043d\u0442\u0430\u0446\u0438\u0438 \u043e\u0442\u0447\u0435\u0442\u0430"
+        key: "customfield_12107"
+        schema:
+          datatype: "date"
+      - name: "\u0414\u0430\u0442\u0430 \u043d\u0430\u0447\u0430\u043b\u0430 \u043f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u043a\u0438 \u043e\u0442\u0447\u0435\u0442\u0430"
+        key: "customfield_12106"
+        schema:
+          datatype: "date"
+      - name: "\u0416\u0435\u043b\u0430\u0435\u043c\u044b\u0435 \u0441\u0440\u043e\u043a\u0438 \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u0438\u044f \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u043e\u0432"
+        key: "customfield_12109"
+        schema:
+          datatype: "date"
+      - name: "\u041d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435"
+        key: "customfield_12108"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u0443\u0431\u044a\u0435\u043a\u0442 \u043e\u0446\u0435\u043d\u043a\u0438"
+        key: "customfield_14520"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u041d\u0435\u043e\u0431\u0445\u043e\u0434\u0438\u043c\u043e \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u0435"
+        key: "customfield_12101"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 Figma"
+        key: "customfield_12100"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0435\u043e\u0431\u0445\u043e\u0434\u0438\u043c\u043e \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u0435 \u0418\u0411"
+        key: "customfield_12103"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u043e"
+        key: "customfield_12102"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u041f\u0440\u043e\u0434\u0443\u043a\u0442"
+        key: "customfield_12105"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u0442\u044c \u0434\u043e\u043b\u0436\u043d\u044b"
+        key: "customfield_12104"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u0437\u043d\u0430\u043a\u043e\u043c\u0438\u043b\u0441\u044f \u0441 \u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u044f\u043c\u0438 \u043a \u043f\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0435 \u0422\u0417"
+        key: "customfield_14517"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0411\u044e\u0434\u0436\u0435\u0442 \u0434\u043e \u041d\u0414\u0421"
+        key: "customfield_14518"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u043e\u0441\u0442\u0443\u043f \u043a \u0442\u0438\u043a\u0435\u0442\u0443"
+        key: "customfield_14515"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 \u043e\u0431\u044a\u0435\u043a\u0442\u0430 GDP"
+        key: "customfield_15604"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043b\u0438 (\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u0435 \u0434\u0438\u0437\u0430\u0439\u043d\u0430)"
+        key: "customfield_14999"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u0422\u0417 \u043e\u0442 SA"
+        key: "customfield_15605"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0438\u043f \u0440\u0430\u0437\u043c\u0435\u0449\u0435\u043d\u0438\u044f"
+        key: "customfield_14516"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "iOS-\u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0430"
+        key: "customfield_14990"
+        schema:
+          datatype: "user"
+      - name: "\u0426\u0435\u043d\u043d\u043e\u0441\u0442\u044c"
+        key: "customfield_14993"
+        schema:
+          datatype: "number"
+      - name: "\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043b\u0438 (\u0411\u0422)"
+        key: "customfield_14994"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0423\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e"
+        key: "customfield_14510"
+        schema:
+          datatype: "string"
+      - name: "Android-\u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0430"
+        key: "customfield_14991"
+        schema:
+          datatype: "user"
+      - name: "\u041e\u0442\u043c\u0435\u0447\u0435\u043d\u043d\u044b\u0435"
+        key: "customfield_11000"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0422\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0449\u0438\u043a"
+        key: "customfield_14992"
+        schema:
+          datatype: "user"
+      - name: "Checklists"
+        key: "customfield_14513"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043b\u0438 (\u0412\u0430\u0439\u0440\u0444\u0440\u0435\u0439\u043c\u044b)"
+        key: "customfield_14997"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0421\u0442\u0440\u0438\u043c."
+        key: "customfield_15602"
+        schema:
+          datatype: "option"
+      - name: "External issue ID"
+        key: "customfield_15603"
+        schema:
+          datatype: "string"
+      - name: "Smart Checklist Progress"
+        key: "customfield_14514"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0435 \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043b\u0438 (\u0412\u0430\u0439\u0440\u0444\u0440\u0435\u0439\u043c\u044b)"
+        key: "customfield_14998"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "External issue ID"
+        key: "customfield_15600"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\u0430 (\u0441\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a)"
+        key: "customfield_14511"
+        schema:
+          datatype: "any"
+      - name: "\u041d\u0435 \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043b\u0438 (\u0411\u0422)"
+        key: "customfield_14995"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "External issue ID"
+        key: "customfield_15601"
+        schema:
+          datatype: "string"
+      - name: "Smart Checklist"
+        key: "customfield_14512"
+        schema:
+          datatype: "any"
+      - name: "\u0414\u043e\u043b\u0436\u043d\u044b \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u0442\u044c (\u0412\u0430\u0439\u0440\u0444\u0440\u0435\u0439\u043c\u044b)"
+        key: "customfield_14996"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "ERID"
+        key: "customfield_14506"
+        schema:
+          datatype: "string"
+      - name: "\u0427\u0442\u043e \u0434\u043e\u0440\u0430\u0431\u043e\u0442\u0430\u0442\u044c"
+        key: "customfield_14507"
+        schema:
+          datatype: "option"
+      - name: "Backend-\u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0430"
+        key: "customfield_14988"
+        schema:
+          datatype: "user"
+      - name: "\u041d\u0443\u0436\u0435\u043d CJ."
+        key: "customfield_14504"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "Web-\u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0430"
+        key: "customfield_14989"
+        schema:
+          datatype: "user"
+      - name: "\u041d\u0443\u0436\u0435\u043d CJ"
+        key: "customfield_14505"
+        schema:
+          datatype: "option"
+      - name: "\u0426\u0435\u043b\u044c \u0434\u043e\u0440\u0430\u0431\u043e\u0442\u043a\u0438"
+        key: "customfield_14508"
+        schema:
+          datatype: "string"
+      - name: "json-data"
+        key: "customfield_14509"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043d\u0430 \u0430\u043d\u0433\u043b."
+        key: "customfield_14982"
+        schema:
+          datatype: "option"
+      - name: "\u0417\u0430\u0442\u0440\u0430\u0433\u0438\u0432\u0430\u0435\u043c\u044b\u0435 \u0441\u0438\u0441\u0442\u0435\u043c\u044b"
+        key: "customfield_14983"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0414\u0430\u0442\u0430 \u043d\u0430\u0447\u0430\u043b\u0430 A/B \u0442\u0435\u0441\u0442\u0430"
+        key: "customfield_14980"
+        schema:
+          datatype: "date"
+      - name: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f A/B \u0442\u0435\u0441\u0442\u0430"
+        key: "customfield_14981"
+        schema:
+          datatype: "date"
+      - name: "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f \u043d\u0430\u0447\u0430\u043b\u0430"
+        key: "customfield_14502"
+        schema:
+          datatype: "datetime"
+      - name: "\u0424\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0435 \u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u044f"
+        key: "customfield_14986"
+        schema:
+          datatype: "user"
+      - name: "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u044f"
+        key: "customfield_14503"
+        schema:
+          datatype: "datetime"
+      - name: "\u0422\u0435\u0445\u043d\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u044f"
+        key: "customfield_14987"
+        schema:
+          datatype: "user"
+      - name: "Post-function counter"
+        key: "customfield_14500"
+        schema:
+          datatype: "number"
+      - name: "\u041d\u0443\u0436\u0435\u043d deeplink"
+        key: "customfield_14984"
+        schema:
+          datatype: "option"
+      - name: "Accessibility Expert"
+        key: "customfield_14501"
+        schema:
+          datatype: "user"
+      - name: "\u041f\u0440\u043e\u0434\u0430\u043a\u0442"
+        key: "customfield_14985"
+        schema:
+          datatype: "user"
+      - name: "\u041d\u0443\u0436\u043d\u043e A/B"
+        key: "customfield_14979"
+        schema:
+          datatype: "option"
+      - name: "\u0423\u0434\u043e\u0432\u043b\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u0438\u0435"
+        key: "customfield_13405"
+        schema:
+          datatype: "any"
+      - name: "\u041e\u0440\u0433\u0430\u043d\u0438\u0437\u0430\u0446\u0438\u0438"
+        key: "customfield_13404"
+        schema:
+          datatype: "array"
+          items: "sd-customerorganization"
+      - name: "\u0420\u0438\u0441\u043a\u0438/\u0412\u043e\u0437\u043c\u043e\u0436\u043d\u043e\u0441\u0442\u0438"
+        key: "customfield_14977"
+        schema:
+          datatype: "number"
+      - name: "\u0414\u0430\u0442\u0430 \u0443\u0434\u043e\u0432\u043b\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u0438\u044f"
+        key: "customfield_13406"
+        schema:
+          datatype: "datetime"
+      - name: "\u0420\u0430\u0437\u043c\u0435\u0440"
+        key: "customfield_14978"
+        schema:
+          datatype: "number"
+      - name: "\u0412\u0440\u0435\u043c\u044f \u0440\u0435\u0448\u0435\u043d\u0438\u044f"
+        key: "customfield_14971"
+        schema:
+          datatype: "datetime"
+      - name: "\u041f\u0440\u0438\u0447\u0430\u0441\u0442\u043d\u044b\u0435 \u043a\u043e\u043c\u0430\u043d\u0434\u044b"
+        key: "customfield_14972"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0439 \u0442\u0435\u043a\u0441\u0442\u0430"
+        key: "customfield_12310"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u0440\u0435\u043c\u044f \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f \u0440\u0430\u0437\u0431\u043e\u0440\u0430"
+        key: "customfield_14970"
+        schema:
+          datatype: "datetime"
+      - name: "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435 \u043e\u0442\u043c\u0435\u043d\u044b \u044d\u043f\u0438\u043a\u0430"
+        key: "customfield_14975"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u044f"
+        key: "customfield_13401"
+        schema:
+          datatype: "sd-approvals"
+      - name: "\u041a\u0440\u0438\u0442\u0438\u0447\u043d\u043e\u0441\u0442\u044c"
+        key: "customfield_14976"
+        schema:
+          datatype: "number"
+      - name: "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0439 \u043c\u0435\u0445\u0430\u043d\u0438\u043a\u0438"
+        key: "customfield_12311"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0441\u0435\u0440\u044c\u0435\u0437\u043d\u044b\u0435 \u0438\u043d\u0446\u0438\u0434\u0435\u043d\u0442\u044b"
+        key: "customfield_13400"
+        schema:
+          datatype: "any"
+      - name: "Cost center team"
+        key: "customfield_14973"
+        schema:
+          datatype: "option"
+      - name: "\u0422\u0438\u043f \u0437\u0430\u043f\u0440\u043e\u0441\u0430 \u043a\u043b\u0438\u0435\u043d\u0442\u0430"
+        key: "customfield_13403"
+        schema:
+          datatype: "sd-customerrequesttype"
+      - name: "External issue ID"
+        key: "customfield_14974"
+        schema:
+          datatype: "string"
+      - name: "\u0423\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u0438 \u0437\u0430\u043f\u0440\u043e\u0441\u0430"
+        key: "customfield_13402"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "External issue ID"
+        key: "customfield_14968"
+        schema:
+          datatype: "string"
+      - name: "\u0418\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440 \u043a\u043e\u043c\u043c\u0443\u043d\u0438\u043a\u0430\u0446\u0438\u0438"
+        key: "customfield_12305"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u0440\u0435\u043c\u044f \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f \u0438\u043d\u0446\u0438\u0434\u0435\u043d\u0442\u0430"
+        key: "customfield_14969"
+        schema:
+          datatype: "datetime"
+      - name: "\u041a\u0430\u043d\u0430\u043b"
+        key: "customfield_12304"
+        schema:
+          datatype: "option"
+      - name: "Time in statuses"
+        key: "customfield_12307"
+        schema:
+          datatype: "any"
+      - name: "\u0410\u0432\u0442\u043e\u0442\u0435\u0441\u0442\u043e\u0432"
+        key: "customfield_14966"
+        schema:
+          datatype: "number"
+      - name: "External issue ID"
+        key: "customfield_14967"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0439 \u0434\u0438\u0437\u0430\u0439\u043d\u0430"
+        key: "customfield_12309"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u043e \u043d\u0430 QA"
+        key: "customfield_12308"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "p2p \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440 (IX)"
+        key: "customfield_14961"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15811"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0437\u0430\u043f\u0440\u043e\u0441\u044b"
+        key: "customfield_12301"
+        schema:
+          datatype: "any"
+      - name: "External issue ID"
+        key: "customfield_15812"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u043a/\u0438 \u043a\u043e\u0442\u043e\u0440\u044b\u043c \u043d\u0435\u043e\u0431\u0445\u043e\u0434\u0438\u043c \u0434\u043e\u0441\u0442\u0443\u043f"
+        key: "customfield_14965"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "p2p RUTUBE (IX)"
+        key: "customfield_14962"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0438\u043f \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0439"
+        key: "customfield_12303"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "External issue ID"
+        key: "customfield_15810"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u044b\u0434\u0435\u043b\u0435\u043d\u043d\u0430\u044f \u043f\u043e\u0434\u0441\u0435\u0442\u044c (IX)"
+        key: "customfield_14963"
+        schema:
+          datatype: "string"
+      - name: "VLAN uplink \u2116"
+        key: "customfield_14957"
+        schema:
+          datatype: "number"
+      - name: "\u0421\u0435\u0440\u0432\u0438\u0441\u044b (\u0441\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a)"
+        key: "customfield_15804"
+        schema:
+          datatype: "any"
+      - name: "VLAN IX \u2116"
+        key: "customfield_14958"
+        schema:
+          datatype: "number"
+      - name: "\u0421\u0440\u0435\u0434\u0430 \u0434\u043e\u0441\u0442\u0443\u043f\u0430"
+        key: "customfield_15805"
+        schema:
+          datatype: "option"
+      - name: "External issue ID"
+        key: "customfield_15802"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0438\u043f \u0440\u0430\u0437\u0434\u0430\u0447\u0438"
+        key: "customfield_14955"
+        schema:
+          datatype: "option"
+      - name: "flower"
+        key: "customfield_15803"
+        schema:
+          datatype: "option"
+      - name: "\u0412\u044b\u0434\u0435\u043b\u0435\u043d\u043d\u0430\u044f \u043f\u043e\u0434\u0441\u0435\u0442\u044c"
+        key: "customfield_14956"
+        schema:
+          datatype: "string"
+      - name: "testResultId"
+        key: "customfield_15808"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15809"
+        schema:
+          datatype: "string"
+      - name: "AS \u041e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0430 (IX)"
+        key: "customfield_14959"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15806"
+        schema:
+          datatype: "string"
+      - name: "hiddenSteps"
+        key: "customfield_15807"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0435 \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043b\u0438 (\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u0435 \u0434\u0438\u0437\u0430\u0439\u043d\u0430)"
+        key: "customfield_15000"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043b\u0438 (\u0424\u0422)"
+        key: "customfield_15001"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043b\u0438 (\u0410\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u043d\u044b\u0439 \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u044c)"
+        key: "customfield_15004"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0414\u043e\u043b\u0436\u043d\u044b \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u0442\u044c (\u041f\u0440\u0438\u0451\u043c\u043a\u0430)"
+        key: "customfield_15005"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u041d\u0435 \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043b\u0438 (\u0424\u0422)"
+        key: "customfield_15002"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0414\u043e\u043b\u0436\u043d\u044b \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u0442\u044c (\u0410\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u043d\u044b\u0439 \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u044c)"
+        key: "customfield_15003"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u041c\u0435\u0441\u044f\u0446"
+        key: "customfield_15008"
+        schema:
+          datatype: "number"
+      - name: "\u041d\u0435\u0434\u0435\u043b\u044f"
+        key: "customfield_15009"
+        schema:
+          datatype: "number"
+      - name: "\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043b\u0438 (\u041f\u0440\u0438\u0451\u043c\u043a\u0430)"
+        key: "customfield_15006"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0414\u0430\u0442\u0430 \u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0445 \u0440\u0435\u043b\u0438\u0437\u043e\u0432"
+        key: "customfield_15007"
+        schema:
+          datatype: "date"
+      - name: "\u041f\u043b\u0430\u043d\u043e\u0432\u0430\u044f \u0434\u0430\u0442\u0430 \u0440\u0435\u043b\u0438\u0437\u0430"
+        key: "customfield_15220"
+        schema:
+          datatype: "date"
+      - name: "External issue ID"
+        key: "customfield_15221"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15224"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15225"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15222"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15223"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15226"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15227"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0430\u0442\u0430 \u043d\u0430\u0447\u0430\u043b\u0430 \u0440\u0430\u0431\u043e\u0442\u044b"
+        key: "customfield_15219"
+        schema:
+          datatype: "date"
+      - name: "\u042e\u0440\u0438\u0434\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0430\u0434\u0440\u0435\u0441"
+        key: "customfield_15210"
+        schema:
+          datatype: "string"
+      - name: "Feature branch"
+        key: "customfield_16303"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u041f\u041f"
+        key: "customfield_15213"
+        schema:
+          datatype: "string"
+      - name: "Built package versions"
+        key: "customfield_16302"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0430\u0438\u043c\u0435\u043d\u043e\u0432\u0430\u043d\u0438\u0435 \u0431\u0430\u043d\u043a\u0430"
+        key: "customfield_15214"
+        schema:
+          datatype: "string"
+      - name: "\u0418\u041d\u041d"
+        key: "customfield_15211"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442 \u044d\u043f\u0438\u043a\u0430"
+        key: "customfield_16301"
+        schema:
+          datatype: "option"
+      - name: "eazyBI cubes"
+        key: "customfield_16300"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u0413\u0420\u041d"
+        key: "customfield_15212"
+        schema:
+          datatype: "string"
+      - name: "\u0411\u0418\u041a"
+        key: "customfield_15217"
+        schema:
+          datatype: "string"
+      - name: "\u0420\u0430\u0441\u0447\u0451\u0442\u043d\u044b\u0439 \u0441\u0447\u0451\u0442"
+        key: "customfield_15215"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043e\u0440\u0440\u0435\u0441\u043f\u043e\u043d\u0434\u0435\u043d\u0442\u0441\u043a\u0438\u0439 \u0441\u0447\u0451\u0442"
+        key: "customfield_15216"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0446\u0435\u043d\u043a\u0430 DEV"
+        key: "customfield_16304"
+        schema:
+          datatype: "string"
+      - name: "\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u0430\u0434\u0440\u0435\u0441 \u0438 \u0424\u0418\u041e \u043f\u043e\u043b\u0443\u0447\u0430\u0442\u0435\u043b\u044f"
+        key: "customfield_15208"
+        schema:
+          datatype: "string"
+      - name: "\u0418\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440 \u042d\u0414\u041e"
+        key: "customfield_15209"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u0432\u0438\u0434\u0435\u043e"
+        key: "customfield_15202"
+        schema:
+          datatype: "string"
+      - name: "\u0424\u0418\u041e"
+        key: "customfield_15203"
+        schema:
+          datatype: "string"
+      - name: "\u0424\u043e\u0440\u043c\u0430 \u0441\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u0447\u0435\u0441\u0442\u0432\u0430"
+        key: "customfield_15200"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u0430\u043a\u0435\u0442"
+        key: "customfield_15201"
+        schema:
+          datatype: "option"
+      - name: "\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0438"
+        key: "customfield_15206"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u0438\u0434 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u043e\u043e\u0431\u043e\u0440\u043e\u0442\u0430"
+        key: "customfield_15207"
+        schema:
+          datatype: "option"
+      - name: "\u0422\u0435\u043b\u0435\u0444\u043e\u043d"
+        key: "customfield_15204"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u043e\u0447\u0442\u0430"
+        key: "customfield_15205"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442_2"
+        key: "customfield_15430"
+        schema:
+          datatype: "option"
+      - name: "Ex-\u0437\u0430\u0434\u0430\u0447\u0430"
+        key: "customfield_15433"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u043e\u043f\u0440\u043e\u0441 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f"
+        key: "customfield_15434"
+        schema:
+          datatype: "string"
+      - name: "\u0413\u0440\u0443\u043f\u043f\u044b"
+        key: "customfield_14100"
+        schema:
+          datatype: "array"
+          items: "group"
+      - name: "\u041f\u0440\u043e\u0435\u043a\u0442/\u0418\u0421"
+        key: "customfield_15431"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u043b\u0430\u043d\u043e\u0432\u0430\u044f \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0430"
+        key: "customfield_15432"
+        schema:
+          datatype: "number"
+      - name: "External issue ID"
+        key: "customfield_15437"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15438"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15435"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15436"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u0442\u0435\u043b\u044c"
+        key: "customfield_15428"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u041f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442_1"
+        key: "customfield_15429"
+        schema:
+          datatype: "option"
+      - name: "Story Points Dropdown"
+        key: "customfield_15422"
+        schema:
+          datatype: "option"
+      - name: "\u0414\u0435\u043f\u0430\u0440\u0442\u0430\u043c\u0435\u043d\u0442 (OPDEP)"
+        key: "customfield_13001"
+        schema:
+          datatype: "option"
+      - name: "Post-meta-function"
+        key: "customfield_13000"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0442\u0435\u043d\u0434\u044b"
+        key: "customfield_15423"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u0440\u043e\u043a \u0438\u0441\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f"
+        key: "customfield_15420"
+        schema:
+          datatype: "datetime"
+      - name: "\u041e\u0446\u0435\u043d\u043a\u0430"
+        key: "customfield_15421"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0440\u0443\u0434\u043e\u0437\u0430\u0442\u0440\u0430\u0442\u044b - \u0444\u0430\u043a\u0442, \u0447"
+        key: "customfield_15426"
+        schema:
+          datatype: "number"
+      - name: "\u041d\u043e\u043c\u0435\u0440 \u0441\u0447\u0451\u0442\u0430 \u043f\u043e\u0434\u0440\u044f\u0434\u0447\u0438\u043a\u0430"
+        key: "customfield_15427"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430\u0446\u0438\u044e"
+        key: "customfield_15424"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0440\u0443\u0434\u043e\u0437\u0430\u0442\u0440\u0430\u0442\u044b - \u043f\u043b\u0430\u043d, \u0447"
+        key: "customfield_15425"
+        schema:
+          datatype: "number"
+      - name: "\u0421\u0440\u043e\u043a \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f"
+        key: "customfield_15419"
+        schema:
+          datatype: "datetime"
+      - name: "\u0414\u0430\u0442\u0430 \u043f\u0440\u0438\u043d\u044f\u0442\u0438\u044f \u0440\u0435\u0448\u0435\u043d\u0438\u044f"
+        key: "customfield_15417"
+        schema:
+          datatype: "date"
+      - name: "\u041e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439 \u0437\u0430 \u0440\u0435\u0448\u0435\u043d\u0438\u0435"
+        key: "customfield_15418"
+        schema:
+          datatype: "user"
+      - name: "\u0423\u0434\u0430\u043b\u0435\u043d\u0438\u0435 \u043a\u043e\u043d\u0442\u0435\u043d\u0442\u0430"
+        key: "customfield_13230"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u043e\u043c\u043c\u0438\u0442 \u043d\u0430 \u043a\u0430\u043d\u0430\u043b"
+        key: "customfield_15411"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0438\u043f \u0431\u0430\u0433\u0430"
+        key: "customfield_13232"
+        schema:
+          datatype: "option"
+      - name: "\u0418\u0442\u043e\u0433\u043e\u0432\u043e\u0435 \u0440\u0435\u0448\u0435\u043d\u0438\u0435"
+        key: "customfield_13231"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u043e\u043c\u043c\u0438\u0442 \u043d\u0430 \u0440\u0435\u0433\u0438\u043e\u043d"
+        key: "customfield_15410"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u0438\u0447\u0438\u043d\u0430 \u043f\u043e\u0442\u0440\u0435\u0431\u043d\u043e\u0441\u0442\u0438"
+        key: "customfield_15415"
+        schema:
+          datatype: "string"
+      - name: "\u0418\u0442\u043e\u0433\u043e\u0432\u043e\u0435 \u0440\u0435\u0448\u0435\u043d\u0438\u0435"
+        key: "customfield_15416"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u043b\u0430\u0434\u0435\u043b\u0435\u0446"
+        key: "customfield_15413"
+        schema:
+          datatype: "user"
+      - name: "\u041f\u043e\u0434\u0440\u0430\u0437\u0434\u0435\u043b\u0435\u043d\u0438\u0435"
+        key: "customfield_15414"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0438\u0437\u0430\u0439\u043d"
+        key: "customfield_15408"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043e\u043c\u043c\u0438\u0442 \u043d\u0430 \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0430"
+        key: "customfield_15409"
+        schema:
+          datatype: "string"
+      - name: "\u0411\u0424\u0422"
+        key: "customfield_15406"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0417"
+        key: "customfield_15407"
+        schema:
+          datatype: "string"
+      - name: "\u042d\u043a\u0441\u0442\u0440\u0430 \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u0435"
+        key: "customfield_12901"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f"
+        key: "customfield_12900"
+        schema:
+          datatype: "option"
+      - name: "\u0410\u043d\u0430\u043b\u0438\u0437"
+        key: "customfield_12902"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "groovyFunction"
+        key: "customfield_11800"
+        schema:
+          datatype: "any"
+      - name: "\u0420\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0430"
+        key: "customfield_10700"
+        schema:
+          datatype: "any"
+      - name: "External issue ID"
+        key: "customfield_16002"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_16001"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_16000"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u0430\u043a\u0438\u0435 \u043a\u0430\u043d\u0430\u043b\u044b \u043f\u0435\u0440\u0444\u043e\u043c\u0430\u043d\u0441\u0430 \u0432 \u043f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442\u0435"
+        key: "customfield_15140"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u0443\u0434\u0430 \u0432\u0435\u0434\u0435\u043c \u0442\u0440\u0430\u0444\u0438\u043a"
+        key: "customfield_15143"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0442\u0447\u0435\u0442\u043d\u043e\u0441\u0442\u044c"
+        key: "customfield_15144"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043b\u044e\u0447\u0435\u0432\u043e\u0435 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435"
+        key: "customfield_15141"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u0440\u0435\u0430\u0442\u0438\u0432\u044b"
+        key: "customfield_15142"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0441\u0442\u0430\u0432\u0448\u0435\u0435\u0441\u044f \u0432\u0440\u0435\u043c\u044f"
+        key: "customfield_14040"
+        schema:
+          datatype: "string"
+      - name: "\u0411\u0438\u0437\u043d\u0435\u0441 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435"
+        key: "customfield_14043"
+        schema:
+          datatype: "option"
+      - name: "\u0427\u0442\u043e \u0437\u0430 \u043f\u0440\u043e\u0435\u043a\u0442"
+        key: "customfield_15132"
+        schema:
+          datatype: "string"
+      - name: "LAWHELP"
+        key: "customfield_14044"
+        schema:
+          datatype: "sd-servicelevelagreement"
+      - name: "\u041e\u0437\u043d\u0430\u043a\u043e\u043c\u0438\u043b\u0441\u044f \u0441 \u043f\u0440\u0430\u0432\u0438\u043b\u0430\u043c\u0438 \u043f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u043a\u0438 \u0437\u0430\u0434\u0430\u0447"
+        key: "customfield_15133"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "External issue ID"
+        key: "customfield_15130"
+        schema:
+          datatype: "string"
+      - name: "\u042d\u0444\u0444\u0435\u043a\u0442"
+        key: "customfield_14041"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15131"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0442\u0435\u0439\u043a\u0445\u043e\u043b\u0434\u0435\u0440"
+        key: "customfield_14042"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u0440\u043e\u043a\u0438 \u043f\u0440\u043e\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u0440\u0435\u043a\u043b\u0430\u043c\u043d\u043e\u0439 \u043a\u0430\u043c\u043f\u0430\u043d\u0438\u0438"
+        key: "customfield_15136"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0441\u043d\u043e\u0432\u043d\u043e\u0439 KPI \u043f\u0440\u043e\u0435\u043a\u0442\u0430"
+        key: "customfield_15137"
+        schema:
+          datatype: "string"
+      - name: "\u0411\u044e\u0434\u0436\u0435\u0442 \u043f\u0440\u043e\u0435\u043a\u0442\u0430"
+        key: "customfield_15134"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0432\u044f\u0437\u0430\u043d\u043d\u0430\u044f \u0437\u0430\u0434\u0430\u0447\u0430"
+        key: "customfield_14045"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u043c\u0435\u0442\u0430"
+        key: "customfield_15135"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0430 \u043a\u0430\u043a\u0438\u0435 \u0446\u0435\u043b\u0438 \u0432 \u042f\u043d\u0434\u0435\u043a\u0441 \u043c\u0435\u0442\u0440\u0438\u043a\u0435 \u043e\u0440\u0438\u0435\u043d\u0442\u0438\u0440\u0443\u0435\u043c\u0441\u044f"
+        key: "customfield_15138"
+        schema:
+          datatype: "string"
+      - name: "\u0426\u0435\u043b\u0435\u0432\u0430\u044f \u0430\u0443\u0434\u0438\u0442\u043e\u0440\u0438\u044f"
+        key: "customfield_15139"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0440\u0443\u0434\u043e\u0435\u043c\u043a\u043e\u0441\u0442\u044c/"
+        key: "customfield_14950"
+        schema:
+          datatype: "number"
+      - name: "DQA"
+        key: "customfield_11200"
+        schema:
+          datatype: "user"
+      - name: "External issue ID"
+        key: "customfield_15800"
+        schema:
+          datatype: "string"
+      - name: "\u0424\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0434\u0430\u0442\u0430 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u044f"
+        key: "customfield_14953"
+        schema:
+          datatype: "date"
+      - name: "TeamLead"
+        key: "customfield_11201"
+        schema:
+          datatype: "user"
+      - name: "\u041d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u0444\u0438\u0447\u0438"
+        key: "customfield_14954"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u043e\u0438\u0441\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u0438"
+        key: "customfield_13620"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0421\u0447\u0435\u0442\u0447\u0438\u043a\u0438"
+        key: "customfield_15801"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0443\u0436\u0435\u043d \u0442\u0435\u043a\u0441\u0442"
+        key: "customfield_13623"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u043b\u043e\u0436\u043d\u043e\u0441\u0442\u044c/"
+        key: "customfield_14951"
+        schema:
+          datatype: "number"
+      - name: "\u0424\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0434\u0430\u0442\u0430 \u043d\u0430\u0447\u0430\u043b\u0430"
+        key: "customfield_14952"
+        schema:
+          datatype: "date"
+      - name: "\u041e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u0438\u0435 \u0438\u043d\u0446\u0438\u0434\u0435\u043d\u0442\u0430"
+        key: "customfield_13614"
+        schema:
+          datatype: "datetime"
+      - name: "\u041d\u0430\u0447\u0430\u043b\u043e \u0438\u043d\u0446\u0438\u0434\u0435\u043d\u0442\u0430"
+        key: "customfield_13613"
+        schema:
+          datatype: "datetime"
+      - name: "\u0414\u0430\u0442\u0430 \u043d\u0430\u0447\u0430\u043b\u0430 \u0442\u0430\u0440\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u0438"
+        key: "customfield_14702"
+        schema:
+          datatype: "date"
+      - name: "\u0417\u0430\u044f\u0432\u043a\u0430 \u043d\u0430 \u0441\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u0411\u0414"
+        key: "customfield_13616"
+        schema:
+          datatype: "string"
+      - name: "\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u0434\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u0443\u044e \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044e, \u0435\u0441\u043b\u0438 \u043e\u043d\u0430 \u0432\u0430\u043c \u0438\u0437\u0432\u0435\u0441\u0442\u043d\u0430"
+        key: "customfield_14944"
+        schema:
+          datatype: "string"
+      - name: "\u0427\u0442\u043e \u043f\u0440\u043e\u0438\u0437\u043e\u0448\u043b\u043e"
+        key: "customfield_13615"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0442\u0447\u0435\u0442"
+        key: "customfield_13618"
+        schema:
+          datatype: "string"
+      - name: "\u0418\u0441\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u0438\u043d\u0446\u0438\u0434\u0435\u043d\u0442\u0430"
+        key: "customfield_13617"
+        schema:
+          datatype: "datetime"
+      - name: "\u0422\u0430\u0431\u043b\u0438\u0446\u0430 DoR"
+        key: "customfield_13619"
+        schema:
+          datatype: "string"
+      - name: "DoR \u0434\u043b\u044f \u043f\u0440\u0438\u043d\u044f\u0442\u0438\u044f \u0432 \u0440\u0430\u0431\u043e\u0442\u0443"
+        key: "customfield_13610"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "issueFunction"
+        key: "customfield_10100"
+        schema:
+          datatype: "any"
+      - name: "\u0422\u0438\u043f \u0441\u0435\u0440\u0432\u0435\u0440\u0430"
+        key: "customfield_14700"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u043e\u043c\u043f\u043b\u0435\u043a\u0442\u0430\u0446\u0438\u044f \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u0441\u0435\u0442\u0435\u0432\u044b\u043c\u0438 \u043a\u0430\u0440\u0442\u0430\u043c\u0438"
+        key: "customfield_14701"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0434\u0430\u043d\u043d\u044b\u0445"
+        key: "customfield_14943"
+        schema:
+          datatype: "string"
+      - name: "DoR \u0434\u043b\u044f \u0413\u043e\u0442\u043e\u0432\u043e"
+        key: "customfield_13612"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041a\u043e\u043d\u0442\u0435\u043a\u0441\u0442"
+        key: "customfield_14940"
+        schema:
+          datatype: "string"
+      - name: "DoR \u0434\u043b\u044f \u043a\u043e\u043d\u0446\u0435\u043f\u0442 \u0433\u0440\u0443\u043c\u0438\u043d\u0433\u0430"
+        key: "customfield_13611"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0417\u0430\u0438\u043d\u0442\u0435\u0440\u0435\u0441\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u043b\u0438\u0446\u0430"
+        key: "customfield_14941"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435 (\u0441\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a)"
+        key: "customfield_13603"
+        schema:
+          datatype: "any"
+      - name: "DoR \u0434\u043b\u044f \u0433\u0440\u0443\u043c\u0438\u043d\u0433\u0430"
+        key: "customfield_13602"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "ID \u043a\u0430\u043d\u0430\u043b\u0430"
+        key: "customfield_14936"
+        schema:
+          datatype: "string"
+      - name: "DoR \u0434\u043b\u044f \u0444\u0438\u043d\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0433\u0440\u0443\u043c\u0438\u043d\u0433\u0430"
+        key: "customfield_13605"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0423\u0441\u043b\u0443\u0433\u0438 \u0434\u043e\u0441\u0442\u0443\u043f\u0430 (\u0441\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a)"
+        key: "customfield_13604"
+        schema:
+          datatype: "any"
+      - name: "DoR \u0434\u043b\u044f \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f"
+        key: "customfield_13607"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u044b \u0447\u0435\u043a \u043b\u0438\u0441\u0442"
+        key: "customfield_14939"
+        schema:
+          datatype: "string"
+      - name: "DoR \u0434\u043b\u044f \u043f\u043b\u0430\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f \u0438 \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0438"
+        key: "customfield_13606"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "DoR \u0434\u043b\u044f \u0432\u044b\u043a\u0430\u0442\u043a\u0438 \u0440\u0435\u043b\u0438\u0437\u0430"
+        key: "customfield_13609"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041f\u0440\u043e\u0446\u0435\u0441\u0441"
+        key: "customfield_14937"
+        schema:
+          datatype: "option"
+      - name: "DoR \u0434\u043b\u044f \u043f\u0440\u0438\u0435\u043c\u043a\u0438"
+        key: "customfield_13608"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041a\u043e\u043c\u043c\u0435\u043d\u0442\u0430\u0440\u0438\u0439"
+        key: "customfield_14938"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0430\u0442\u0430 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u044f \u043a\u043e\u043c\u043c\u0443\u043d\u0438\u043a\u0430\u0446\u0438\u0438"
+        key: "customfield_14931"
+        schema:
+          datatype: "date"
+      - name: "\u0422\u0438\u043f \u0437\u0430\u0434\u0430\u0447\u0438 (SUS)"
+        key: "customfield_12510"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0437\u0430\u043f\u0443\u0441\u043a\u0430"
+        key: "customfield_14932"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0426\u0435\u043f\u043e\u0447\u043a\u0430 \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u044f (\u0421\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a)"
+        key: "customfield_13601"
+        schema:
+          datatype: "any"
+      - name: "\u0414\u0430\u0442\u0430 \u0441\u0442\u0430\u0440\u0442\u0430 \u043a\u043e\u043c\u043c\u0443\u043d\u0438\u043a\u0430\u0446\u0438\u0438"
+        key: "customfield_14930"
+        schema:
+          datatype: "date"
+      - name: "\u0422\u0438\u043f \u0437\u0430\u0434\u0430\u0447\u0438 (\u0441\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a)"
+        key: "customfield_13600"
+        schema:
+          datatype: "any"
+      - name: "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0431\u0430\u0437\u044b \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u0438"
+        key: "customfield_12503"
+        schema:
+          datatype: "string"
+      - name: "\u0424\u043e\u0440\u043c\u0430\u0442 \u043c\u0435\u0440\u043e\u043f\u0440\u0438\u044f\u0442\u0438\u044f"
+        key: "customfield_14924"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435"
+        key: "customfield_14925"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u043c\u0430\u043a\u0435\u0442\u0430"
+        key: "customfield_12502"
+        schema:
+          datatype: "string"
+      - name: "\u0411\u044e\u0434\u0436\u0435\u0442/"
+        key: "customfield_14922"
+        schema:
+          datatype: "string"
+      - name: "\u0417\u0430\u043f\u0440\u043e\u0441 \u0441\u0435\u0442\u0435\u0432\u043e\u0433\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u0430"
+        key: "customfield_12505"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0430\u0442\u044b \u043c\u0435\u0440\u043e\u043f\u0440\u0438\u044f\u0442\u0438\u044f"
+        key: "customfield_14923"
+        schema:
+          datatype: "date"
+      - name: "\u041d\u043e\u0432\u0430\u044f \u043a\u043e\u043c\u043c\u0443\u043d\u0438\u043a\u0430\u0446\u0438\u044f"
+        key: "customfield_12504"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0418\u0441\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c SUS"
+        key: "customfield_12507"
+        schema:
+          datatype: "option"
+      - name: "\u041d\u0443\u0436\u043d\u043e \u043b\u0438 \u0440\u0430\u0437\u0440\u0430\u0431\u0430\u0442\u044b\u0432\u0430\u0442\u044c \u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044e \u043c\u0435\u0440\u043e\u043f\u0440\u0438\u044f\u0442\u0438\u044f?"
+        key: "customfield_14928"
+        schema:
+          datatype: "option"
+      - name: "\u0412\u0438\u0440\u0442\u0443\u0430\u043b\u044c\u043d\u0430\u044f \u043c\u0430\u0448\u0438\u043d\u0430"
+        key: "customfield_12506"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0430\u0439\u043c\u0438\u043d\u0433 \u043c\u0435\u0440\u043e\u043f\u0440\u0438\u044f\u0442\u0438\u044f"
+        key: "customfield_14929"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043e\u043b-\u0432\u043e \u0443\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u043e\u0432"
+        key: "customfield_14926"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0438\u043f \u0434\u0435\u044f\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u0438"
+        key: "customfield_12509"
+        schema:
+          datatype: "option"
+      - name: "Merge"
+        key: "customfield_12508"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u043e\u043f. \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u044b"
+        key: "customfield_14927"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u0438\u0434 \u043c\u0435\u0440\u0447\u0430"
+        key: "customfield_14920"
+        schema:
+          datatype: "string"
+      - name: "\u0426\u0410 (\u0434\u043b\u044f \u043a\u043e\u0433\u043e)"
+        key: "customfield_14921"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0442\u0435\u043a\u0441\u0442\u0430"
+        key: "customfield_12501"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0435\u043c\u0430 \u0441\u0442\u0430\u0442\u044c\u0438"
+        key: "customfield_12500"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0442\u043a\u0443\u0434\u0430 \u043f\u0440\u0438\u0448\u0435\u043b \u0437\u0430\u043f\u0440\u043e\u0441"
+        key: "customfield_14913"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u0443\u0434\u0430 \u043d\u0443\u0436\u0435\u043d \u0434\u043e\u0441\u0442\u0443\u043f (dst)"
+        key: "customfield_14914"
+        schema:
+          datatype: "any"
+      - name: "\u0414\u0435\u0434\u043b\u0430\u0439\u043d"
+        key: "customfield_14911"
+        schema:
+          datatype: "date"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u0433\u043e\u0442\u043e\u0432\u043e\u0435"
+        key: "customfield_14912"
+        schema:
+          datatype: "string"
+      - name: "\u0420\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0430 \u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u0438"
+        key: "customfield_14917"
+        schema:
+          datatype: "option"
+      - name: "\u0426\u0435\u043b\u044c \u043c\u0435\u0440\u0447\u0430(\u0434\u043b\u044f \u0447\u0435\u0433\u043e)"
+        key: "customfield_14918"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0438\u043f \u0437\u0430\u0434\u0430\u0447\u0438/"
+        key: "customfield_14915"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0422\u0438\u043f \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0438"
+        key: "customfield_14916"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u043e\u043b-\u0432\u043e \u043c\u0435\u0440\u0447\u0430"
+        key: "customfield_14919"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0435\u0440\u0438\u043e\u0434"
+        key: "customfield_14910"
+        schema:
+          datatype: "date"
+      - name: "\u0422\u0438\u043f \u0437\u0430\u0434\u0430\u0447\u0438"
+        key: "customfield_11400"
+        schema:
+          datatype: "option"
+      - name: "\u0410\u043d\u0430\u043b\u0438\u0442\u0438\u043a \u0444\u0438\u0447\u0438"
+        key: "customfield_14902"
+        schema:
+          datatype: "user"
+      - name: "\u041f\u043e\u0434\u0440\u0430\u0437\u0434\u0435\u043b\u0435\u043d\u0438\u0435 \u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0435\u043d\u043d\u043e\u0433\u043e"
+        key: "customfield_12723"
+        schema:
+          datatype: "string"
+      - name: "\u0417\u0430\u043f\u0438\u0441\u0438 \u0432\u0441\u0442\u0440\u0435\u0447"
+        key: "customfield_14903"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439 \u043e\u0442 Rutube"
+        key: "customfield_12722"
+        schema:
+          datatype: "user"
+      - name: "\u0414\u0438\u0437\u0430\u0439\u043d\u0435\u0440 \u0444\u0438\u0447\u0438"
+        key: "customfield_14900"
+        schema:
+          datatype: "user"
+      - name: "\u041d\u0430\u0431\u043b\u044e\u0434\u0430\u0442\u0435\u043b\u0438."
+        key: "customfield_10304"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0421\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435 \u0434\u043e\u043b\u0436\u043d\u043e\u0441\u0442\u0438 Rutube"
+        key: "customfield_12725"
+        schema:
+          datatype: "string"
+      - name: "Owner \u0444\u0438\u0447\u0438"
+        key: "customfield_14901"
+        schema:
+          datatype: "user"
+      - name: "\u0414\u043e\u043b\u0436\u043d\u043e\u0441\u0442\u044c \u0432\u043d\u0435\u0448\u043d\u0435\u0433\u043e \u0441\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u043a\u0430"
+        key: "customfield_12724"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_14906"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0440\u043e\u043a \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430"
+        key: "customfield_12727"
+        schema:
+          datatype: "date"
+      - name: "\u041d\u043e\u043c\u0435\u0440 \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430"
+        key: "customfield_12726"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u043e\u0438\u0441\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c"
+        key: "customfield_14907"
+        schema:
+          datatype: "user"
+      - name: "\u041e\u0441\u043d\u043e\u0432\u043d\u0430\u044f"
+        key: "customfield_14904"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u0446\u0435\u043d\u043a\u0430 CRT"
+        key: "customfield_12729"
+        schema:
+          datatype: "number"
+      - name: "Architect"
+        key: "customfield_12728"
+        schema:
+          datatype: "user"
+      - name: "DEPLOY NOTES"
+        key: "customfield_14905"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u043e\u0434\u044e\u0441\u0435\u0440"
+        key: "customfield_14908"
+        schema:
+          datatype: "user"
+      - name: "\u041a\u043e\u043f\u0438\u0440\u0430\u0439\u0442\u0435\u0440"
+        key: "customfield_14909"
+        schema:
+          datatype: "user"
+      - name: "\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 \u043e\u0440\u0433\u0430\u043d\u0438\u0437\u0430\u0446\u0438\u0438"
+        key: "customfield_12721"
+        schema:
+          datatype: "string"
+      - name: "\u0424\u0418\u041e \u0432\u043d\u0435\u0448\u043d\u0435\u0433\u043e \u0441\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u043a\u0430"
+        key: "customfield_12720"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0446\u0435\u043d\u043a\u0430 \u0432 \u043c\u0430\u0439\u043a\u0435"
+        key: "customfield_13801"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u0440\u0438\u043d\u0442\u0435\u0440"
+        key: "customfield_12712"
+        schema:
+          datatype: "option"
+      - name: "\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0437\u0430\u0434\u0430\u0447\u0443 \u0432 \u0415\u0422?"
+        key: "customfield_13800"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0421\u0435\u0440\u0432\u0438\u0441"
+        key: "customfield_12711"
+        schema:
+          datatype: "option"
+      - name: "\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u044c"
+        key: "customfield_13803"
+        schema:
+          datatype: "option"
+      - name: "\u0418\u043c\u044f \u043f\u043e\u0447\u0442\u043e\u0432\u043e\u0433\u043e \u044f\u0449\u0438\u043a\u0430/\u0433\u0440\u0443\u043f\u043f\u044b"
+        key: "customfield_12714"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0435\u043e\u0431\u0445\u043e\u0434\u0438\u043c\u043e \u0441\u043e\u0437\u0434\u0430\u0442\u044c"
+        key: "customfield_12713"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u043b\u0430\u043d\u043e\u0432\u0430\u044f \u0434\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f"
+        key: "customfield_13802"
+        schema:
+          datatype: "date"
+      - name: "\u041e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439 \u0437\u0430 \u041f\u042f/\u0433\u0440\u0443\u043f\u043f\u0443"
+        key: "customfield_12716"
+        schema:
+          datatype: "user"
+      - name: "\u0410\u0434\u0440\u0435\u0441 \u043f\u043e\u0447\u0442\u043e\u0432\u043e\u0433\u043e \u044f\u0449\u0438\u043a\u0430/\u0433\u0440\u0443\u043f\u043f\u044b"
+        key: "customfield_12715"
+        schema:
+          datatype: "string"
+      - name: "Structure Index Monitor"
+        key: "customfield_12718"
+        schema:
+          datatype: "any"
+      - name: "\u0422\u0435\u0445\u043d\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u0430"
+        key: "customfield_12717"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u0440\u0435\u0434\u043c\u0435\u0442 \u0436\u0430\u043b\u043e\u0431\u044b"
+        key: "customfield_12719"
+        schema:
+          datatype: "option"
+      - name: "\u0418\u043c\u044f \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f"
+        key: "customfield_12710"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0448\u0438\u0431\u043a\u0430 \u043c\u043e\u0434\u0435\u0440\u0430\u0446\u0438\u0438"
+        key: "customfield_12701"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u043e\u0441\u0442\u0443\u043f \u043a \u0441\u0435\u0440\u0432\u0438\u0441\u0443"
+        key: "customfield_12700"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u043b\u0430\u0441\u0441\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440 \u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u044f \u0432 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0443"
+        key: "customfield_12703"
+        schema:
+          datatype: "option-with-child"
+      - name: "\u041e\u0448\u0438\u0431\u043a\u0430 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0438"
+        key: "customfield_12702"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u0437\u0430\u0434\u0430\u0447\u0443 \u0432 \u0431\u043b\u043e\u0433?"
+        key: "customfield_12705"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041a\u043b\u0430\u0441\u0441\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440 \u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u044f \u0432 \u043c\u043e\u0434\u0435\u0440\u0430\u0446\u0438\u044e"
+        key: "customfield_12704"
+        schema:
+          datatype: "option-with-child"
+      - name: "\u0412\u0438\u0434 \u0442\u0435\u0445\u043d\u0438\u043a\u0438"
+        key: "customfield_12707"
+        schema:
+          datatype: "option"
+      - name: "\u0422\u0435\u043c\u0430 \u0441\u043a\u043e\u0440\u0440\u0435\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u0430\u044f"
+        key: "customfield_12706"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0435\u0445\u043d\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u0430?"
+        key: "customfield_12709"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041e\u0431\u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u0435"
+        key: "customfield_12708"
+        schema:
+          datatype: "string"
+      - name: "Parent Link"
+        key: "customfield_11601"
+        schema:
+          datatype: "any"
+      - name: "Team"
+        key: "customfield_11600"
+        schema:
+          datatype: "any"
+      - name: "Target end"
+        key: "customfield_11603"
+        schema:
+          datatype: "date"
+      - name: "Target start"
+        key: "customfield_11602"
+        schema:
+          datatype: "date"
+      - name: "Original story points"
+        key: "customfield_11604"
+        schema:
+          datatype: "number"
+      - name: "AS-SET \u041e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0430"
+        key: "customfield_13340"
+        schema:
+          datatype: "string"
+      - name: "p2p RUTUBE"
+        key: "customfield_13342"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u043e\u0441\u0430\u0434\u043e\u0447\u043d\u0430\u044f \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0430 // URL"
+        key: "customfield_14432"
+        schema:
+          datatype: "string"
+      - name: "p2p \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440"
+        key: "customfield_13341"
+        schema:
+          datatype: "string"
+      - name: "\u0410\u043d\u043e\u043d\u0441\u0438\u0440\u0443\u0435\u043c\u044b\u0435 \u043f\u0440\u0435\u0444\u0438\u043a\u0441\u044b \u0441\u043e \u0441\u0442\u043e\u0440\u043e\u043d\u044b \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0430"
+        key: "customfield_13344"
+        schema:
+          datatype: "string"
+      - name: "\u0426\u0435\u043b\u0435\u0432\u0430\u044f \u0410\u0443\u0434\u0438\u0442\u043e\u0440\u0438\u044f"
+        key: "customfield_14430"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0441\u043e\u0431\u044b\u0435 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438"
+        key: "customfield_13343"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u043b\u0430\u0433\u0438"
+        key: "customfield_14431"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0438\u043f \u043f\u043e\u0434\u0437\u0430\u0434\u0430\u0447\u0438"
+        key: "customfield_13101"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u0440\u0438\u0442\u0438\u0447\u043d\u043e\u0441\u0442\u044c CX-\u043f\u0440\u043e\u0431\u043b\u0435\u043c\u044b"
+        key: "customfield_13346"
+        schema:
+          datatype: "option"
+      - name: "\u0410\u043d\u043e\u043d\u0441\u0438\u0440\u0443\u0435\u043c\u044b\u0435 \u043f\u0440\u0435\u0444\u0438\u043a\u0441\u044b RUTUBE"
+        key: "customfield_13345"
+        schema:
+          datatype: "string"
+      - name: "\u0417\u0430\u043f\u0440\u043e\u0441 \u043d\u043e\u0432\u043e\u0433\u043e \u0441\u0435\u0440\u0432\u0438\u0441\u0430"
+        key: "customfield_13103"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0441\u043f\u0430\u0440\u0438\u0432\u0430\u0435\u043c\u044b\u0435 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b"
+        key: "customfield_14434"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041f\u0435\u0440\u0438\u043e\u0434 \u043c\u0435\u0441\u044f\u0446\u0430"
+        key: "customfield_13348"
+        schema:
+          datatype: "option"
+      - name: "Clone"
+        key: "customfield_14435"
+        schema:
+          datatype: "string"
+      - name: "Reviewer"
+        key: "customfield_13347"
+        schema:
+          datatype: "user"
+      - name: "AS \u041e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0430"
+        key: "customfield_13339"
+        schema:
+          datatype: "string"
+      - name: "\u0426\u0435\u043b\u044c \u043a\u043e\u043c\u043c\u0443\u043d\u0438\u043a\u0430\u0446\u0438\u0438"
+        key: "customfield_14429"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0438\u043f \u043c\u0430\u0440\u0442\u0448\u0440\u0443\u0442\u0438\u0437\u0430\u0446\u0438\u0438"
+        key: "customfield_13338"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u0440\u043e\u0441\u0441-\u044d\u043f\u0438\u043a"
+        key: "customfield_14427"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u043b\u044e\u0447 \u043a\u0440\u043e\u0441\u0441-\u044d\u043f\u0438\u043a\u0430"
+        key: "customfield_14428"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u043b\u0430\u0434\u0435\u043b\u0435\u0446 \u0440\u0435\u0441\u0443\u0440\u0441\u0430 (src)"
+        key: "customfield_15510"
+        schema:
+          datatype: "user"
+      - name: "\u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438"
+        key: "customfield_14421"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0421\u0435\u0440\u0438\u0439\u043d\u044b\u0439 \u043d\u043e\u043c\u0435\u0440 \u043c\u0430\u0440\u0448\u0440\u0443\u0442\u0438\u0437\u0430\u0442\u043e\u0440\u0430"
+        key: "customfield_13331"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0438\u0441\u0442\u0435\u043c\u0430"
+        key: "customfield_12000"
+        schema:
+          datatype: "option"
+      - name: "\u0412\u043b\u0430\u0434\u0435\u043b\u0435\u0446 \u0440\u0435\u0441\u0443\u0440\u0441\u0430 (dst)"
+        key: "customfield_15511"
+        schema:
+          datatype: "user"
+      - name: "\u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438 - \u041e\u0448\u0438\u0431\u043a\u0430"
+        key: "customfield_14422"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041c\u043e\u0434\u0435\u043b\u044c \u043c\u0430\u0440\u0448\u0440\u0443\u0442\u0438\u0437\u0430\u0442\u043e\u0440\u0430"
+        key: "customfield_13330"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u043e\u0440\u0442\u044b \u0434\u043b\u044f \u041a\u044d\u0448-1"
+        key: "customfield_13333"
+        schema:
+          datatype: "string"
+      - name: "BR-\u2116"
+        key: "customfield_13332"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0443"
+        key: "customfield_12001"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0435\u043c\u0430 \u043e\u0431\u0443\u0447\u0435\u043d\u0438\u044f"
+        key: "customfield_14420"
+        schema:
+          datatype: "option"
+      - name: "\u041d\u0435 \u0440\u0435\u0430\u043b\u0438\u0437\u043e\u0432\u0430\u043d\u043e"
+        key: "customfield_14425"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041f\u043e\u0440\u0442\u044b \u0434\u043b\u044f \u041a\u044d\u0448-3"
+        key: "customfield_13335"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u043e\u0440\u0442\u044b \u0434\u043b\u044f \u041a\u044d\u0448-2"
+        key: "customfield_13334"
+        schema:
+          datatype: "string"
+      - name: "SLA"
+        key: "customfield_15512"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u043e\u0440\u0442\u044b \u0434\u043b\u044f \u041e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0430"
+        key: "customfield_13337"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u0440\u0435\u043c\u044f \u0432\u043e\u0437\u043d\u0438\u043a\u043d\u043e\u0432\u0435\u043d\u0438\u044f/\u043e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u0438\u044f \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u044b"
+        key: "customfield_15513"
+        schema:
+          datatype: "datetime"
+      - name: "\u041f\u043e\u0440\u0442\u044b \u0434\u043b\u044f \u041a\u044d\u0448-4"
+        key: "customfield_13336"
+        schema:
+          datatype: "string"
+      - name: "Original due date"
+        key: "customfield_15507"
+        schema:
+          datatype: "date"
+      - name: "\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 \u0441\u0435\u0440\u0432\u0435\u0440\u0430"
+        key: "customfield_13328"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u0438\u0447\u0438\u043d\u0430 \u043e\u0431\u0443\u0447\u0435\u043d\u0438\u044f"
+        key: "customfield_14418"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u044d\u0448-\u2116"
+        key: "customfield_13327"
+        schema:
+          datatype: "option"
+      - name: "\u041c\u0435\u0441\u044f\u0446 \u043e\u0431\u0443\u0447\u0435\u043d\u0438\u044f"
+        key: "customfield_14419"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u0440\u043e\u043a \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f \u0434\u043e\u0441\u0442\u0443\u043f\u0430"
+        key: "customfield_15508"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0411\u044e\u0434\u0436\u0435\u0442"
+        key: "customfield_14416"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0438 \u043d\u0430 \u043a\u0430\u043c\u043f\u0430\u043d\u0438\u0438"
+        key: "customfield_15505"
+        schema:
+          datatype: "string"
+      - name: "\u0418\u043d\u0438\u0446\u0438\u0430\u0442\u043e\u0440 \u043f\u0440\u043e\u0435\u043a\u0442\u0430"
+        key: "customfield_14417"
+        schema:
+          datatype: "string"
+      - name: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442\u0438\u0437\u0430\u0442\u043e\u0440"
+        key: "customfield_13329"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u043f\u0440\u0430\u0432\u0438\u043b\u0430 \u0430\u043a\u0446\u0438\u0438"
+        key: "customfield_15506"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f \u0434\u043e\u0441\u0442\u0443\u043f\u0430"
+        key: "customfield_15509"
+        schema:
+          datatype: "date"
+      - name: "\u041a\u043e\u043c\u043f\u043e\u043d\u0435\u043d\u0442\u044b \u0444\u0438\u0447\u0438"
+        key: "customfield_14890"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442 \u0444\u0438\u0447\u0438"
+        key: "customfield_14891"
+        schema:
+          datatype: "option"
+      - name: "ID \u043a\u0440\u043e\u0441\u0441\u0438\u0440\u043e\u0432\u043a\u0438 \u0432 \u0426\u041e\u0414 \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0430"
+        key: "customfield_13320"
+        schema:
+          datatype: "string"
+      - name: "\u041c\u0435\u0442\u0440\u0438\u043a\u0430 \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u0430"
+        key: "customfield_14894"
+        schema:
+          datatype: "array"
+          items: "string"
+      - name: "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0438\u0434\u0435\u0438, \u043c\u0435\u0445\u0430\u043d\u0438\u043a\u0438 \u0438 \u043e\u0431\u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u0435"
+        key: "customfield_14410"
+        schema:
+          datatype: "string"
+      - name: "#Pipeline"
+        key: "customfield_15500"
+        schema:
+          datatype: "number"
+      - name: "\u041c\u0435\u0442\u0440\u0438\u043a\u0430 \u0444\u0438\u0447\u0438"
+        key: "customfield_14895"
+        schema:
+          datatype: "array"
+          items: "string"
+      - name: "\u0426\u0435\u043b\u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u0430"
+        key: "customfield_14411"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0430\u0442\u0430 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u044f \u0440\u0430\u0431\u043e\u0442\u044b"
+        key: "customfield_14892"
+        schema:
+          datatype: "date"
+      - name: "\u0422\u0438\u043f \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f"
+        key: "customfield_13322"
+        schema:
+          datatype: "option"
+      - name: "\u0417\u043e\u043d\u0430 \u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u043a\u0440\u043e\u0441\u0441\u0438\u0440\u043e\u0432\u043a\u0438 \u0432 \u0426\u041e\u0414 \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0430"
+        key: "customfield_13321"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0442\u0435\u0439\u043a\u0445\u043e\u043b\u0434\u0435\u0440"
+        key: "customfield_14893"
+        schema:
+          datatype: "array"
+          items: "string"
+      - name: "\u0414\u0438\u0437\u0430\u0439\u043d \u0438 \u043a\u043e\u043d\u0442\u0435\u043d\u0442"
+        key: "customfield_14414"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0430\u0447\u0430\u0442\u044c \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u0435"
+        key: "customfield_15503"
+        schema:
+          datatype: "date"
+      - name: "\u041f\u0440\u043e\u0433\u043d\u043e\u0437 \u043f\u043e \u0432\u044b\u0440\u0443\u0447\u043a\u0435"
+        key: "customfield_14898"
+        schema:
+          datatype: "number"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 Netbox"
+        key: "customfield_13324"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15504"
+        schema:
+          datatype: "string"
+      - name: "\u041c\u0435\u043d\u0435\u0434\u0436\u0435\u0440 \u0444\u0438\u0447\u0438"
+        key: "customfield_14899"
+        schema:
+          datatype: "user"
+      - name: "\u0421\u0435\u0440\u0432\u0435\u0440"
+        key: "customfield_13323"
+        schema:
+          datatype: "option"
+      - name: "\u042e\u0440\u0438\u0434\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u0432\u043e\u043f\u0440\u043e\u0441\u044b"
+        key: "customfield_14415"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043e\u043c\u043f\u043e\u043d\u0435\u043d\u0442\u044b \u0444\u0438\u0447\u0438 (SS)"
+        key: "customfield_14896"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041e\u043f\u043e\u0432\u0435\u0449\u0435\u043d\u044b"
+        key: "customfield_15501"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u0435\u043b\u0438"
+        key: "customfield_14412"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0435\u0440\u0438\u0439\u043d\u044b\u0439 \u043d\u043e\u043c\u0435\u0440 \u0441\u0435\u0440\u0432\u0435\u0440\u0430"
+        key: "customfield_13326"
+        schema:
+          datatype: "string"
+      - name: "Involved actors"
+        key: "customfield_15502"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0414\u0430\u0442\u0430 \u043a\u0438\u043a\u043e\u0444\u0430"
+        key: "customfield_14897"
+        schema:
+          datatype: "date"
+      - name: "\u041c\u043e\u0434\u0435\u043b\u044c \u0441\u0435\u0440\u0432\u0435\u0440\u0430"
+        key: "customfield_13325"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0435\u0440\u0438\u043e\u0434 \u043f\u0440\u043e\u0435\u043a\u0442\u0430"
+        key: "customfield_14413"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u043f\u0435\u0440\u0430\u0442\u043e\u0440, \u043f\u0440\u0435\u0434\u043e\u0441\u0442\u0430\u0432\u043b\u044f\u044e\u0449\u0438\u0439 \u0442\u0440\u0430\u0441\u0441\u0443"
+        key: "customfield_13317"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0423\u0418\u0421"
+        key: "customfield_14407"
+        schema:
+          datatype: "option"
+      - name: "\u0410\u0434\u0440\u0435\u0441 \u0441\u0442\u044b\u043a\u0430 \u0441 \u043e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u0435\u043c \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0430"
+        key: "customfield_13316"
+        schema:
+          datatype: "string"
+      - name: "\u041b\u0438\u0446\u0435\u043d\u0437\u0438\u043e\u043d\u043d\u043e-\u0440\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u0435\u043b\u044c\u043d\u0430\u044f \u0434\u0435\u044f\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c"
+        key: "customfield_14408"
+        schema:
+          datatype: "option"
+      - name: "\u0411\u0438\u0437\u043d\u0435\u0441 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435"
+        key: "customfield_14889"
+        schema:
+          datatype: "array"
+          items: "string"
+      - name: "\u041d\u043e\u043c\u0435\u0440 \u0442\u0440\u0430\u0441\u0441\u044b (ID \u0441\u0431\u043e\u0440\u043a\u0438)"
+        key: "customfield_13319"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0431\u0449\u0435\u0445\u043e\u0437\u044f\u0439\u0441\u0442\u0432\u0435\u043d\u043d\u0430\u044f \u0434\u0435\u044f\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c"
+        key: "customfield_14405"
+        schema:
+          datatype: "option"
+      - name: "\u041d\u043e\u043c\u0435\u0440 \u0437\u0430\u043a\u0430\u0437\u0430 \u0442\u0440\u0430\u0441\u0441\u044b"
+        key: "customfield_13318"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0414\u043d \u0438 \u043a\u043e\u043d\u0444\u0438\u0434\u0435\u043d\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c"
+        key: "customfield_14406"
+        schema:
+          datatype: "option"
+      - name: "\u0412\u043e\u043f\u0440\u043e\u0441 \u044d\u043a\u0441\u043f\u0435\u0440\u0442\u0443"
+        key: "customfield_14409"
+        schema:
+          datatype: "option"
+      - name: "Pipeline"
+        key: "customfield_14880"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+        key: "customfield_14883"
+        schema:
+          datatype: "array"
+          items: "string"
+      - name: "Star"
+        key: "customfield_14400"
+        schema:
+          datatype: "any"
+      - name: "\u0423\u0441\u043f\u0435\u0432\u0430\u0435\u043c \u0434\u043e \u0440\u0435\u043b\u0438\u0437\u0430"
+        key: "customfield_14884"
+        schema:
+          datatype: "string"
+      - name: "Found on"
+        key: "customfield_14881"
+        schema:
+          datatype: "option"
+      - name: "ID \u043a\u0440\u043e\u0441\u0441\u0438\u0440\u043e\u0432\u043a\u0438 \u0432 \u0426\u041e\u0414"
+        key: "customfield_13311"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u043b\u0438\u044f\u043d\u0438\u0435 \u043d\u0430 \u0431\u0438\u0437\u043d\u0435\u0441"
+        key: "customfield_14882"
+        schema:
+          datatype: "option"
+      - name: "\u0418\u043d\u0442\u0435\u0440\u0444\u0435\u0439\u0441 \u0441\u0442\u044b\u043a\u0430, Gbit/s"
+        key: "customfield_13310"
+        schema:
+          datatype: "string"
+      - name: "\u0418\u043d\u0442\u0435\u043b\u043b\u0435\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u043e\u0435 \u043f\u0440\u0430\u0432\u043e"
+        key: "customfield_14403"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u0432\u0430\u0440\u0442\u0430\u043b (\u0441\u043f\u0438\u0441\u043e\u043a)"
+        key: "customfield_14887"
+        schema:
+          datatype: "option"
+      - name: "\u0422\u0438\u043f \u0432\u043e\u043b\u043e\u043a\u043e\u043d"
+        key: "customfield_13313"
+        schema:
+          datatype: "option"
+      - name: "DIGITAL [\u0441\u043f\u0440\u0430\u0432\u043a\u0430]"
+        key: "customfield_14404"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u0432\u0430\u0440\u0442\u0430\u043b."
+        key: "customfield_14888"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u0432\u043e\u043b\u043e\u043a\u043e\u043d \u0432 \u043a\u0440\u043e\u0441\u0441\u0438\u0440\u043e\u0432\u043a\u0435"
+        key: "customfield_13312"
+        schema:
+          datatype: "option"
+      - name: "\u0413\u0430\u0440\u0430\u043d\u0442\u0438\u0439\u043d\u044b\u0435/\u0440\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u043f\u0438\u0441\u044c\u043c\u0430"
+        key: "customfield_14401"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435"
+        key: "customfield_13315"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u0440\u0438\u0447\u0438\u043d\u0430 \u043f\u0435\u0440\u0435\u043d\u043e\u0441\u0430"
+        key: "customfield_14885"
+        schema:
+          datatype: "option"
+      - name: "\u0417\u043e\u043d\u0430 \u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u043a\u0440\u043e\u0441\u0441\u0438\u0440\u043e\u0432\u043a\u0438"
+        key: "customfield_13314"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u0446\u0435\u043d\u043a\u0430 \u0432 \u0434\u043d\u044f\u0445"
+        key: "customfield_14886"
+        schema:
+          datatype: "number"
+      - name: "\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u0441\u0432\u044f\u0437\u0430\u043d\u043d\u0443\u044e \u0437\u0430\u0434\u0430\u0447\u0443"
+        key: "customfield_14402"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0420\u0430\u0441\u0441\u0442\u043e\u044f\u043d\u0438\u0435 \u0434\u043e \u0430\u043a\u0442\u0438\u0432\u043d\u043e\u0433\u043e \u043e\u0431\u043e\u0440\u0443\u0434\u043e\u0432\u0430\u043d\u0438\u044f \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0430"
+        key: "customfield_13306"
+        schema:
+          datatype: "string"
+      - name: "\u0410\u0434\u0440\u0435\u0441 \u0432\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f \u0434\u043b\u044f \u0440\u0435\u0433\u0438\u043e\u043d\u043e\u0432"
+        key: "customfield_13305"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0442\u043a\u043b\u043e\u043d\u0435\u043d\u0438\u0435 \u043e\u0442 \u043d\u043e\u0440\u043c\u044b"
+        key: "customfield_14878"
+        schema:
+          datatype: "number"
+      - name: "\u0427\u0435\u0439 SFP \u041c\u043e\u0434\u0443\u043b\u044c \u043d\u0430 \u0441\u0442\u043e\u0440\u043e\u043d\u0435 \u041e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0430"
+        key: "customfield_13308"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0438\u043f \u0440\u043e\u0434\u0438\u0442\u0435\u043b\u044f"
+        key: "customfield_14879"
+        schema:
+          datatype: "option"
+      - name: "\u0427\u0435\u0439 SFP \u041c\u043e\u0434\u0443\u043b\u044c \u043d\u0430 \u043d\u0430\u0448\u0435\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u0435"
+        key: "customfield_13307"
+        schema:
+          datatype: "string"
+      - name: "\u0422\u0438\u043f SFP \u041c\u043e\u0434\u0443\u043b\u0435\u0439"
+        key: "customfield_13309"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442 \u043d\u0430 \u043a\u0432\u0430\u0440\u0442\u0430\u043b"
+        key: "customfield_14872"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u0442 \u043a\u0443\u0434\u0430 \u043d\u0443\u0436\u0435\u043d \u0434\u043e\u0441\u0442\u0443\u043f (src)"
+        key: "customfield_14873"
+        schema:
+          datatype: "any"
+      - name: "\u0414\u0430\u0442\u0430 \u043a\u0438\u043a\u043e\u0444\u0444\u0430"
+        key: "customfield_14870"
+        schema:
+          datatype: "date"
+      - name: "\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 \u041a\u043e\u043d\u0442\u0440\u0430\u0433\u0435\u043d\u0442\u0430"
+        key: "customfield_13300"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0430\u0442\u0430 \u0433\u0440\u0443\u043c\u0438\u043d\u0433\u0430"
+        key: "customfield_14871"
+        schema:
+          datatype: "date"
+      - name: "\u0417\u0430\u043a\u0430\u0437 \u2116"
+        key: "customfield_13302"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u043b\u0430\u043d\u0438\u0440\u0443\u0435\u043c\u0430\u044f \u0434\u0430\u0442\u0430 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u044f"
+        key: "customfield_14876"
+        schema:
+          datatype: "date"
+      - name: "\u0414\u043e\u0433\u043e\u0432\u043e\u0440 \u2116"
+        key: "customfield_13301"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0440\u0435\u0434\u043d\u044f\u044f \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c"
+        key: "customfield_14877"
+        schema:
+          datatype: "number"
+      - name: "\u0413\u043e\u0440\u043e\u0434 \u0432\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f"
+        key: "customfield_13304"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u043e\u0434\u0440\u044f\u0434\u0447\u0438\u043a (\u0441\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a)"
+        key: "customfield_14874"
+        schema:
+          datatype: "any"
+      - name: "ID \u0443\u0441\u043b\u0443\u0433\u0438"
+        key: "customfield_13303"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u043b\u0430\u043d\u0438\u0440\u0443\u0435\u043c\u0430\u044f \u0434\u0430\u0442\u0430 \u043d\u0430\u0447\u0430\u043b\u0430"
+        key: "customfield_14875"
+        schema:
+          datatype: "date"
+      - name: "\u0427\u0430\u0442 \u0444\u0438\u0447\u0438"
+        key: "customfield_14869"
+        schema:
+          datatype: "string"
+      - name: "\u042d\u0444\u0444e\u043a\u0442"
+        key: "customfield_14867"
+        schema:
+          datatype: "string"
+      - name: "\u0424\u043e\u043a\u0443\u0441"
+        key: "customfield_14868"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0417\u0430\u043c\u0435\u0449\u0435\u043d\u043d\u044b\u0435 \u0438\u0441\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u0438"
+        key: "customfield_13771"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0426\u0438\u0444\u0440\u043e\u0432\u043e\u0439 \u0430\u043a\u0442\u0438\u0432"
+        key: "customfield_14861"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u0443\u043d\u0435\u0440"
+        key: "customfield_14862"
+        schema:
+          datatype: "user"
+      - name: "\u0420\u0435\u0432\u044c\u044e \u043f\u0440\u043e\u0432\u0435\u0434\u0435\u043d\u043e"
+        key: "customfield_13770"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u044b"
+        key: "customfield_12200"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0445\u0435\u043c\u0430"
+        key: "customfield_13773"
+        schema:
+          datatype: "option"
+      - name: "\u041c\u0435\u043d\u0435\u0434\u0436\u0435\u0440"
+        key: "customfield_14860"
+        schema:
+          datatype: "user"
+      - name: "\u041f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430"
+        key: "customfield_13772"
+        schema:
+          datatype: "option"
+      - name: "\u0420\u0435\u0448\u0435\u043d\u0438\u0435 \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u044b"
+        key: "customfield_12202"
+        schema:
+          datatype: "string"
+      - name: "\u0427\u0442\u043e \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u0435\u043c"
+        key: "customfield_13775"
+        schema:
+          datatype: "option"
+      - name: "SYStream"
+        key: "customfield_12201"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0421\u0442e\u0439\u043a\u0445\u043e\u043b\u0434\u0435\u0440"
+        key: "customfield_14866"
+        schema:
+          datatype: "array"
+          items: "string"
+      - name: "\u0422\u0438\u043f"
+        key: "customfield_13774"
+        schema:
+          datatype: "option"
+      - name: "\u0421\u0438\u0441\u0442\u0435\u043c\u043d\u044b\u0439 \u0430\u043d\u0430\u043b\u0438\u0442\u0438\u043a"
+        key: "customfield_14863"
+        schema:
+          datatype: "user"
+      - name: "Post-function"
+        key: "customfield_12203"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0438\u0437\u0430\u0439\u043d\u0435\u0440"
+        key: "customfield_14864"
+        schema:
+          datatype: "user"
+      - name: "Antifraud Impact (\u0432\u043b\u0438\u044f\u043d\u0438\u0435 \u0430\u043d\u0442\u0438\u0444\u0440\u043e\u0434\u0430)"
+        key: "customfield_14858"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u0436\u0438\u0434\u0430\u0435\u043c\u044b\u0439 \u0441\u0440\u043e\u043a \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f"
+        key: "customfield_13768"
+        schema:
+          datatype: "date"
+      - name: "Total Impact"
+        key: "customfield_14859"
+        schema:
+          datatype: "any"
+      - name: "\u0414\u0430\u0442\u0430 \u0432\u044b\u0445\u043e\u0434\u0430"
+        key: "customfield_13767"
+        schema:
+          datatype: "date"
+      - name: "Ansible inventory"
+        key: "customfield_14856"
+        schema:
+          datatype: "any"
+      - name: "Business Impact (\u0446\u0435\u043d\u043d\u043e\u0441\u0442\u044c \u0434\u043b\u044f \u0431\u0438\u0437\u043d\u0435\u0441\u0430)"
+        key: "customfield_14857"
+        schema:
+          datatype: "option"
+      - name: "\u041d\u0435\u043e\u0431\u0445\u043e\u0434\u0438\u043c\u043e \u0440\u0435\u0432\u044c\u044e"
+        key: "customfield_13769"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u041f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u044b/"
+        key: "customfield_14850"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u044b \u0438\u043d\u0442\u0435\u0440\u0432\u044c\u044e"
+        key: "customfield_13760"
+        schema:
+          datatype: "option"
+      - name: "\u0423\u0440\u043e\u0432\u0435\u043d\u044c \u043a\u0430\u043d\u0434\u0438\u0434\u0430\u0442\u0430"
+        key: "customfield_13762"
+        schema:
+          datatype: "option"
+      - name: "\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442"
+        key: "customfield_13761"
+        schema:
+          datatype: "option"
+      - name: "\u0418\u043d\u0438\u0446\u0438\u0430\u0442\u043e\u0440"
+        key: "customfield_15701"
+        schema:
+          datatype: "user"
+      - name: "\u041d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435."
+        key: "customfield_14854"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442 \u0432\u0430\u043a\u0430\u043d\u0441\u0438\u0438"
+        key: "customfield_13764"
+        schema:
+          datatype: "number"
+      - name: "Co-assignee"
+        key: "customfield_13763"
+        schema:
+          datatype: "user"
+      - name: "\u041e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435/"
+        key: "customfield_14855"
+        schema:
+          datatype: "option"
+      - name: "\u0414\u0430\u0442\u0430 \u0438\u043d\u0442\u0435\u0440\u0432\u044c\u044e"
+        key: "customfield_13766"
+        schema:
+          datatype: "date"
+      - name: "\u0410\u043a\u0442\u0438\u0432"
+        key: "customfield_14853"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u0441\u0442\u0430\u0432\u0448\u0430\u044f\u0441\u044f \u043e\u0446\u0435\u043d\u043a\u0430 QA"
+        key: "customfield_15700"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u043f\u0435\u0446\u0438\u0430\u043b\u0438\u0437\u0430\u0446\u0438\u044f"
+        key: "customfield_13765"
+        schema:
+          datatype: "option"
+      - name: "\u0417\u0430\u043f\u0440\u043e\u0441 \u043a\u043e\u0440\u043f\u043e\u0440\u0430\u0442\u0438\u0432\u043d\u044b\u0445 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u043e\u0432"
+        key: "customfield_13757"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "GR (\u043a\u043e\u043c\u043c\u0443\u043d\u0438\u043a\u0430\u0446\u0438\u044f \u0441 \u0433\u043e\u0441\u043e\u0440\u0433\u0430\u043d\u0430\u043c\u0438)"
+        key: "customfield_13756"
+        schema:
+          datatype: "option"
+      - name: "\u041d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435/"
+        key: "customfield_14848"
+        schema:
+          datatype: "option"
+      - name: "Epic Status"
+        key: "customfield_10007"
+        schema:
+          datatype: "option"
+      - name: "\u041d\u043e\u043c\u0435\u0440 \u0437\u0430\u044f\u0432\u043a\u0438 \u043d\u0430 \u043f\u043e\u0434\u0431\u043e\u0440"
+        key: "customfield_13759"
+        schema:
+          datatype: "string"
+      - name: "\u0423\u0440\u043e\u0432\u0435\u043d\u044c \u0434\u043e\u0441\u0442\u0443\u043f\u0430/"
+        key: "customfield_14845"
+        schema:
+          datatype: "option"
+      - name: "Epic Colour"
+        key: "customfield_10008"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0440\u043e\u043a \u0438\u0441\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f"
+        key: "customfield_14846"
+        schema:
+          datatype: "date"
+      - name: "Rank"
+        key: "customfield_10009"
+        schema:
+          datatype: "any"
+      - name: "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 IP \u0438 \u043f\u043e\u0440\u0442\u043e\u0432"
+        key: "customfield_14840"
+        schema:
+          datatype: "any"
+      - name: "LAWDEP - UI/UX/CX"
+        key: "customfield_13751"
+        schema:
+          datatype: "string"
+      - name: "LAWDEP - \u041f\u0430\u0440\u0442\u043d\u0435\u0440\u0441\u043a\u0430\u044f \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0430 RUTUBE"
+        key: "customfield_13750"
+        schema:
+          datatype: "string"
+      - name: "LAWDEP - Product development - UI/UX/CX"
+        key: "customfield_13753"
+        schema:
+          datatype: "string"
+      - name: "Vault.rutube.dev"
+        key: "customfield_14843"
+        schema:
+          datatype: "option"
+      - name: "LAWDEP - \u0414\u043e\u0433\u043e\u0432\u043e\u0440\u043d\u0430\u044f \u0440\u0430\u0431\u043e\u0442\u0430"
+        key: "customfield_13752"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043e\u043c\u0430\u043d\u0434\u0430/"
+        key: "customfield_14844"
+        schema:
+          datatype: "option"
+      - name: "LAWDEP - GR (\u043a\u043e\u043c\u043c\u0443\u043d\u0438\u043a\u0430\u0446\u0438\u044f \u0441 \u0433\u043e\u0441\u043e\u0440\u0433\u0430\u043d\u0430\u043c\u0438)"
+        key: "customfield_13755"
+        schema:
+          datatype: "string"
+      - name: "\u0410\u043a\u0442\u0438\u0432\u044b"
+        key: "customfield_14841"
+        schema:
+          datatype: "any"
+      - name: "Product development - UI/UX/CX"
+        key: "customfield_13754"
+        schema:
+          datatype: "option"
+      - name: "Sprint"
+        key: "customfield_10004"
+        schema:
+          datatype: "array"
+          items: "string"
+      - name: "\u041f\u0443\u0442\u044c \u0434\u043e \u0444\u0430\u0439\u043b\u0430"
+        key: "customfield_14600"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u0435 \u0441\u0435\u0442\u0435\u0432\u044b\u0445 \u043f\u0440\u0430\u0432\u0438\u043b"
+        key: "customfield_14842"
+        schema:
+          datatype: "any"
+      - name: "\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u0441 \u0445\u043e\u0441\u0442\u0430\u043c\u0438"
+        key: "customfield_14836"
+        schema:
+          datatype: "option"
+      - name: "\u0414\u043e\u0433\u043e\u0432\u043e\u0440\u043d\u0430\u044f \u0440\u0430\u0431\u043e\u0442\u0430"
+        key: "customfield_13746"
+        schema:
+          datatype: "option"
+      - name: "\u0422\u0435\u043c\u0430 \u0430\u0432\u0442\u043e\u043e\u0442\u0432\u0435\u0442\u0430"
+        key: "customfield_12415"
+        schema:
+          datatype: "string"
+      - name: "Hostname"
+        key: "customfield_14837"
+        schema:
+          datatype: "string"
+      - name: "UI/UX/CX"
+        key: "customfield_13745"
+        schema:
+          datatype: "option"
+      - name: "\u0418\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f \u043a \u0434\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u0438\u044e"
+        key: "customfield_12414"
+        schema:
+          datatype: "string"
+      - name: "LAWDEP - \u0421\u0443\u0434\u0435\u0431\u043d\u0430\u044f \u0440\u0430\u0431\u043e\u0442\u0430"
+        key: "customfield_13748"
+        schema:
+          datatype: "string"
+      - name: "LAWDEP - \u041f\u0440\u0435\u0442\u0435\u043d\u0437\u0438\u043e\u043d\u043d\u0430\u044f \u0440\u0430\u0431\u043e\u0442\u0430"
+        key: "customfield_13747"
+        schema:
+          datatype: "string"
+      - name: "LAWDEP - \u041a\u043b\u0438\u0435\u043d\u0442\u0441\u043a\u0438\u0439 \u0441\u0435\u0440\u0432\u0438\u0441 \u0438 \u043c\u043e\u0434\u0435\u0440\u0430\u0446\u0438\u044f"
+        key: "customfield_13749"
+        schema:
+          datatype: "string"
+      - name: "IP-\u0430\u0434\u0440\u0435\u0441"
+        key: "customfield_14838"
+        schema:
+          datatype: "string"
+      - name: "\u041c\u043e\u0434\u0435\u043b\u044c \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430"
+        key: "customfield_14839"
+        schema:
+          datatype: "option"
+      - name: "External issue ID"
+        key: "customfield_15121"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15122"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u0438\u0447\u0438\u043d\u0430"
+        key: "customfield_14033"
+        schema:
+          datatype: "any"
+      - name: "\u041a\u043e\u043c\u0443 \u0432\u044b\u0434\u0430\u0442\u044c \u0434\u043e\u0441\u0442\u0443\u043f"
+        key: "customfield_14030"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "External issue ID"
+        key: "customfield_15120"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u043e\u0435\u043a\u0442 \u043a\u0443\u0434\u0430 \u043d\u0443\u0436\u0435\u043d \u0434\u043e\u0441\u0442\u0443\u043f"
+        key: "customfield_14031"
+        schema:
+          datatype: "project"
+      - name: "Device"
+        key: "customfield_15125"
+        schema:
+          datatype: "array"
+          items: "string"
+      - name: "\u041a\u043e\u043c\u0443 \u0432\u044b\u0434\u0430\u0442\u044c"
+        key: "customfield_14036"
+        schema:
+          datatype: "option"
+      - name: "CX-\u0434\u043e\u043b\u0433"
+        key: "customfield_14037"
+        schema:
+          datatype: "option"
+      - name: "OS version"
+        key: "customfield_15126"
+        schema:
+          datatype: "array"
+          items: "string"
+      - name: "External issue ID"
+        key: "customfield_15123"
+        schema:
+          datatype: "string"
+      - name: "\u041c\u0435\u0440\u044b \u043f\u043e \u043d\u0435\u043f\u043e\u0432\u0442\u043e\u0440\u0435\u043d\u0438\u044e"
+        key: "customfield_14034"
+        schema:
+          datatype: "string"
+      - name: "Autotest"
+        key: "customfield_15124"
+        schema:
+          datatype: "user"
+      - name: "\u041a\u043e\u043c\u0443 \u0432\u044b\u0434\u0430\u0442\u044c \u0434\u043e\u0441\u0442\u0443\u043f (\u0433\u0440\u0443\u043f\u043f\u044b)"
+        key: "customfield_14035"
+        schema:
+          datatype: "array"
+          items: "group"
+      - name: "External issue ID"
+        key: "customfield_15129"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u0430\u0432\u0430 \u0434\u043b\u044f \u0432\u044b\u0434\u0430\u0447\u0438"
+        key: "customfield_14038"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u043e DS"
+        key: "customfield_15127"
+        schema:
+          datatype: "option"
+      - name: "\u0418\u043d\u0436\u0435\u043d\u0435\u0440 \u041f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0438 L2"
+        key: "customfield_15128"
+        schema:
+          datatype: "user"
+      - name: "\u041f\u0435\u0440\u0432\u043e\u043d\u0430\u0447\u0430\u043b\u044c\u043d\u0430\u044f \u043e\u0446\u0435\u043d\u043a\u0430"
+        key: "customfield_14039"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u043e\u0432\u044b\u0439 \u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439 (Backend)"
+        key: "customfield_10900"
+        schema:
+          datatype: "user"
+      - name: "\u041d\u043e\u0432\u043e\u0435 \u043e\u043f\u0438\u0441\u0430\u043d\u0438\u0435"
+        key: "customfield_10901"
+        schema:
+          datatype: "string"
+      - name: "\u041b\u0438\u0434 \u043a\u043e\u043c\u0430\u043d\u0434\u044b \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0438 \u0441\u0435\u0440\u0432\u0438\u0441\u0430"
+        key: "customfield_16200"
+        schema:
+          datatype: "user"
+      - name: "\u041e\u0431\u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u0435 \u0434\u043b\u044f \u0434\u043e\u0441\u0442\u0443\u043f\u0430"
+        key: "customfield_14022"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442 \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u0430"
+        key: "customfield_14020"
+        schema:
+          datatype: "option"
+      - name: "\u0413\u0440\u0443\u043f\u043f\u0430 \u0434\u043e\u0441\u0442\u0443\u043f\u0430"
+        key: "customfield_14025"
+        schema:
+          datatype: "group"
+      - name: "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044f"
+        key: "customfield_16204"
+        schema:
+          datatype: "option"
+      - name: "LAWDEP - \u0413\u041f\u0425"
+        key: "customfield_14026"
+        schema:
+          datatype: "string"
+      - name: "\u0410\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c"
+        key: "customfield_16203"
+        schema:
+          datatype: "string"
+      - name: "Impact"
+        key: "customfield_14023"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u0440\u0430\u0432\u0430"
+        key: "customfield_16202"
+        schema:
+          datatype: "option"
+      - name: "Effort"
+        key: "customfield_14024"
+        schema:
+          datatype: "option"
+      - name: "\u0420\u0435\u0441\u0443\u0440\u0441"
+        key: "customfield_16201"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15118"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043b\u044e\u0447\u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0432"
+        key: "customfield_14029"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15119"
+        schema:
+          datatype: "string"
+      - name: "Verified In"
+        key: "customfield_15116"
+        schema:
+          datatype: "string"
+      - name: "\u0413\u041f\u0425"
+        key: "customfield_14027"
+        schema:
+          datatype: "option"
+      - name: "External issue ID"
+        key: "customfield_15117"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043e\u043d\u0442\u0443\u0440\u044b"
+        key: "customfield_16205"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0417\u0430\u0434\u0430\u0447\u0430 \u043d\u0430 \u0434\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u043a\u043e\u043d\u0444\u0438\u0433\u0430"
+        key: "customfield_14010"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043e\u043c\u043f\u043e\u043d\u0435\u043d\u0442 R1"
+        key: "customfield_14252"
+        schema:
+          datatype: "string"
+      - name: "Metrics path"
+        key: "customfield_14011"
+        schema:
+          datatype: "string"
+      - name: "\u041c\u0435\u0442\u043a\u0430"
+        key: "customfield_14253"
+        schema:
+          datatype: "option"
+      - name: "\u0427\u0442\u043e \u043f\u0440\u043e\u0434\u0432\u0438\u0433\u0430\u0435\u043c"
+        key: "customfield_15100"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043b\u0430\u0441\u0441\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440 \u041a2"
+        key: "customfield_14250"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043b\u0430\u0441\u0441\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440 \u041a3"
+        key: "customfield_14251"
+        schema:
+          datatype: "string"
+      - name: "\u0415\u0441\u0442\u044c \u043a\u0440\u043e\u043d \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440\u044b?"
+        key: "customfield_14014"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u0443\u0434\u0430 \u0432\u0435\u0434\u0435\u043c \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f"
+        key: "customfield_15103"
+        schema:
+          datatype: "string"
+      - name: "\u0415\u0441\u0442\u044c \u0441\u0435\u043b\u0435\u0440\u0438 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440\u044b?"
+        key: "customfield_14015"
+        schema:
+          datatype: "option"
+      - name: "\u0427\u0435\u043a\u043b\u0438\u0441\u0442"
+        key: "customfield_15104"
+        schema:
+          datatype: "any"
+      - name: "Readiness probe path"
+        key: "customfield_14012"
+        schema:
+          datatype: "string"
+      - name: "\u0413\u043e\u0440\u043e\u0434 \u0432\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f."
+        key: "customfield_14254"
+        schema:
+          datatype: "option"
+      - name: "\u0426\u0435\u043b\u044c \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0438/KPI"
+        key: "customfield_15101"
+        schema:
+          datatype: "string"
+      - name: "Liveness probe path"
+        key: "customfield_14013"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u0430\u043a\u043e\u0435 \u043c\u0435\u0434\u0438\u0430"
+        key: "customfield_15102"
+        schema:
+          datatype: "option"
+      - name: "\u0412\u0440\u0435\u043c\u044f \u043d\u0430 \u0440\u0435\u0448\u0435\u043d\u0438\u0435"
+        key: "customfield_14018"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u043a\u0432\u043e\u0437\u043d\u043e\u0439 \u043f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442"
+        key: "customfield_14019"
+        schema:
+          datatype: "number"
+      - name: "Collected time"
+        key: "customfield_15105"
+        schema:
+          datatype: "date"
+      - name: "\u041e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0435"
+        key: "customfield_14016"
+        schema:
+          datatype: "string"
+      - name: "\u0428\u0430\u0431\u043b\u043e\u043d \u0441\u0435\u0440\u0432\u0438\u0441\u0430"
+        key: "customfield_14017"
+        schema:
+          datatype: "string"
+      - name: "\u041e\u0441\u043e\u0431\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u0430/\u043d\u044e\u0430\u043d\u0441\u044b \u0440\u0430\u0431\u043e\u0442\u044b \u043c\u0438\u043a\u0440\u043e\u0441\u0435\u0440\u0432\u0438\u0441\u0430"
+        key: "customfield_14009"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0440\u0443\u0433\u0430\u044f \u0433\u0440\u0443\u043f\u043f\u0430"
+        key: "customfield_14241"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u043e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\u0430"
+        key: "customfield_14242"
+        schema:
+          datatype: "string"
+      - name: "\u0423\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u0438 \u0432\u0441\u0442\u0440\u0435\u0447\u0438"
+        key: "customfield_14000"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442"
+        key: "customfield_14240"
+        schema:
+          datatype: "string"
+      - name: "URL \u0433\u0440\u0443\u043f\u043f\u044b \u0432 GITLAB, \u0433\u0434\u0435 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043f\u0440\u043e\u0435\u043a\u0442"
+        key: "customfield_14245"
+        schema:
+          datatype: "option"
+      - name: "\u041d\u043e\u0432\u044b\u0439 \u0441\u0435\u0440\u0432\u0438\u0441 - \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+        key: "customfield_14003"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0414\u0430\u0442\u0430 \u0440\u0435\u043b\u0438\u0437\u0430"
+        key: "customfield_14246"
+        schema:
+          datatype: "date"
+      - name: "\u041a\u043e\u043c\u0430\u043d\u0434\u0430 \u0437\u0430\u043f\u0443\u0441\u043a\u0430 \u0441\u0435\u043b\u0435\u0440\u0438 \u0432\u043e\u0440\u043a\u0435\u0440\u043e\u0432"
+        key: "customfield_14004"
+        schema:
+          datatype: "string"
+      - name: "\u0410\u0434\u0436\u0435\u043d\u0434\u0430"
+        key: "customfield_14001"
+        schema:
+          datatype: "string"
+      - name: "\u0417\u0430\u0434\u0430\u0447\u0430 \u043d\u0430 \u0432\u044b\u0432\u043e\u0434 \u0432 \u0442\u0435\u0441\u0442\u043e\u0432\u044b\u0435 \u0441\u0440\u0435\u0434\u044b"
+        key: "customfield_14243"
+        schema:
+          datatype: "issuelinks"
+      - name: "\u041e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439 \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a"
+        key: "customfield_14244"
+        schema:
+          datatype: "user"
+      - name: "\u0420\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u0438\u0439"
+        key: "customfield_14002"
+        schema:
+          datatype: "string"
+      - name: "Readme link"
+        key: "customfield_14007"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043b\u0430\u0441\u0441\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440 \u041a1"
+        key: "customfield_14249"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043e\u043b-\u0432\u043e \u0440\u0435\u043f\u043b\u0438\u043a"
+        key: "customfield_14008"
+        schema:
+          datatype: "string"
+      - name: "Resource - Request/Limit"
+        key: "customfield_14005"
+        schema:
+          datatype: "string"
+      - name: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f - \u0410\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u0430"
+        key: "customfield_14247"
+        schema:
+          datatype: "date"
+      - name: "Gpu"
+        key: "customfield_14006"
+        schema:
+          datatype: "option"
+      - name: "\u0422\u0440\u0443\u0434\u043e\u0435\u043c\u043a\u043e\u0441\u0442\u044c"
+        key: "customfield_14248"
+        schema:
+          datatype: "option"
+      - name: "\u0417\u0430\u0434\u0430\u0447\u0430 \u043d\u0430 \u043a\u043e\u043d\u0444\u0438\u0433"
+        key: "customfield_14230"
+        schema:
+          datatype: "issuelinks"
+      - name: "\u041f\u0443\u0442\u044c \u0434\u043b\u044f \u043c\u0435\u0442\u0440\u0438\u043a \u0441\u0435\u0440\u0432\u0438\u0441\u0430"
+        key: "customfield_14231"
+        schema:
+          datatype: "option"
+      - name: "\u041d\u0430\u043b\u0438\u0447\u0438\u0435 \u043a\u0440\u043e\u043d \u0434\u0436\u043e\u0431"
+        key: "customfield_14234"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u0443\u0442\u044c \u0434\u043b\u044f readiness \u043f\u0440\u043e\u0431 \u0441\u0435\u0440\u0432\u0438\u0441\u0430"
+        key: "customfield_14232"
+        schema:
+          datatype: "option"
+      - name: "\u041f\u0443\u0442\u044c \u0434\u043b\u044f liveness \u043f\u0440\u043e\u0431 \u0441\u0435\u0440\u0432\u0438\u0441\u0430"
+        key: "customfield_14233"
+        schema:
+          datatype: "option"
+      - name: "\u041a\u043e\u043c\u0430\u043d\u0434\u0430 \u0437\u0430\u043f\u0443\u0441\u043a\u0430 \u043a\u0440\u043e\u043d \u0434\u0436\u043e\u0431\u044b"
+        key: "customfield_14238"
+        schema:
+          datatype: "string"
+      - name: "\u0420\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0437\u0430\u043f\u0443\u0441\u043a\u0430 \u043a\u0440\u043e\u043d \u0434\u0436\u043e\u0431\u044b"
+        key: "customfield_14239"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0430\u043b\u0438\u0447\u0438\u0435 \u0441\u0435\u043b\u0435\u0440\u0438 \u0432\u043e\u0440\u043a\u0435\u0440\u043e\u0432"
+        key: "customfield_14236"
+        schema:
+          datatype: "option"
+      - name: "\u041e\u0442\u0434\u0435\u043b"
+        key: "customfield_14237"
+        schema:
+          datatype: "option"
+      - name: "DOD"
+        key: "customfield_14220"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0413\u0434\u0435 \u0434\u043e\u043b\u0436\u0435\u043d \u0431\u044b\u0442\u044c \u0440\u0430\u0437\u0432\u0435\u0440\u043d\u0443\u0442 \u0441\u0435\u0440\u0432\u0438\u0441"
+        key: "customfield_14223"
+        schema:
+          datatype: "option"
+      - name: "\u0428\u0430\u0431\u043b\u043e\u043d \u0441\u0435\u0440\u0432\u0438\u0441\u0430 (\u0422\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f \u0431\u0435\u043a\u044d\u043d\u0434)"
+        key: "customfield_14224"
+        schema:
+          datatype: "option"
+      - name: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f - \u0421\u0425-\u043f\u0440\u043e\u0440\u0430\u0431\u043e\u0442\u043a\u0430"
+        key: "customfield_14221"
+        schema:
+          datatype: "date"
+      - name: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u044f - \u0421\u0438\u0441\u0442\u0435\u043c\u043d\u044b\u0439 \u0430\u043d\u0430\u043b\u0438\u0437"
+        key: "customfield_14222"
+        schema:
+          datatype: "date"
+      - name: "\u0420\u0435\u0441\u0443\u0440\u0441\u044b \u043d\u0430 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440 (Requests(cpu/memory)/Limits(cpu/memory)"
+        key: "customfield_14227"
+        schema:
+          datatype: "string"
+      - name: "\u041a\u043e\u043c\u0430\u043d\u0434\u0430 \u0437\u0430\u043f\u0443\u0441\u043a\u0430 \u043f\u0440\u0438 \u0441\u0442\u0430\u0440\u0442\u0435 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440\u0430"
+        key: "customfield_14225"
+        schema:
+          datatype: "string"
+      - name: "\u041c\u0435\u043d\u0442\u043e\u0440 \u0434\u043b\u044f \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u044f"
+        key: "customfield_14218"
+        schema:
+          datatype: "option"
+      - name: "\u0422\u0435\u0433\u0438 \u0432 \u0440\u0430\u043c\u043a\u0430\u0445 \u0437\u0430\u0434\u0430\u0447\u0438"
+        key: "customfield_14219"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "telegram messageId"
+        key: "customfield_14212"
+        schema:
+          datatype: "string"
+      - name: "\u0421\u043f\u0435\u0446\u0438\u0430\u043b\u0438\u0441\u0442\u044b"
+        key: "customfield_15301"
+        schema:
+          datatype: "array"
+          items: "user"
+      - name: "\u0413\u0440\u0443\u043f\u043f\u0430 \u0441\u043f\u0435\u0446\u0438\u0430\u043b\u0438\u0441\u0442\u043e\u0432"
+        key: "customfield_15302"
+        schema:
+          datatype: "array"
+          items: "group"
+      - name: "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f \u043a\u043e\u043d\u0441\u0443\u043b\u044c\u0442\u0430\u0446\u0438\u0438"
+        key: "customfield_14213"
+        schema:
+          datatype: "option"
+      - name: "External issue ID"
+        key: "customfield_15300"
+        schema:
+          datatype: "string"
+      - name: "External issue ID"
+        key: "customfield_15305"
+        schema:
+          datatype: "string"
+      - name: "\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u0430"
+        key: "customfield_14216"
+        schema:
+          datatype: "project"
+      - name: "\u0412\u0438\u0434 \u0437\u0430\u0434\u0430\u0447\u0438"
+        key: "customfield_14217"
+        schema:
+          datatype: "option"
+      - name: "External issue ID"
+        key: "customfield_15303"
+        schema:
+          datatype: "string"
+      - name: "\u041f\u0440\u043e\u0435\u043a\u0442"
+        key: "customfield_15304"
+        schema:
+          datatype: "option"
+      - name: "\u0422\u0435\u043c\u0430"
+        key: "customfield_14215"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u0420\u0443\u043a\u043e\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044c"
+        key: "customfield_13350"
+        schema:
+          datatype: "user"
+      - name: "\u0422\u0438\u043f \u044d\u043f\u0438\u043a\u0430"
+        key: "customfield_14202"
+        schema:
+          datatype: "option"
+      - name: "\u0412\u044b\u0433\u0440\u0443\u0437\u043a\u0438"
+        key: "customfield_14200"
+        schema:
+          datatype: "array"
+          items: "option"
+      - name: "\u041d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u0437\u0430\u0434\u0430\u0447\u0438"
+        key: "customfield_14205"
+        schema:
+          datatype: "option-with-child"
+      - name: "\u041a\u043e\u043c\u0430\u043d\u0434\u0430"
+        key: "customfield_14206"
+        schema:
+          datatype: "option"
+      - name: "\u041d\u043e\u0432\u044b\u0439 \u0433\u043e\u0440\u043e\u0434"
+        key: "customfield_14203"
+        schema:
+          datatype: "option"
+      - name: "Epic Name \u0434\u043b\u044f TELECOM"
+        key: "customfield_14204"
+        schema:
+          datatype: "string"
+      - name: "\u0412\u0430\u0436\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u0434\u0430\u0447\u0438"
+        key: "customfield_13349"
+        schema:
+          datatype: "array"
+          items: "option"

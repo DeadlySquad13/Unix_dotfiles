@@ -82,6 +82,15 @@ in {
         "interim-projects" = "interim-";
       };
 
+    # nixGL is a Linux wrapper. On Darwin it is neither available nor needed,
+    # so `packageGLify` must fall back to the plain package. Without this the
+    # neovide module (enabled through `general.enable`) fails with
+    # "attribute 'deploymentOptions' missing".
+    deploymentOptions = rec {
+      isDeployedFromDarwin = true;
+      isNixGlNotWorking = isDeployedFromDarwin;
+    };
+
     modules = {
       ai-assistance = {
         enable = true;
@@ -222,27 +231,26 @@ in {
   ds-omega.development.jira-cli = {
     # Exported as JIRA_CONFIG_FILE for a bare `jira`.
     default = "rutube-AHUB";
-    spaces = {
-      rutube = {
-        # Work Jira Server/Data Center with an unscoped, URL-wide PAT.
-        # Private; add these keys to secrets/secrets.yaml:
-        #   jira_work_server
-        #   jira_work_login
-        #   jira_work_token
-        serverSecret = "jira_work_server";
-        loginSecret = "jira_work_login";
-        # One token per space (server/account), shared by its projects.
-        tokenSecret = "jira_work_token";
-        installation = "Local";
-        authType = "bearer";
-        # Optional `jira-rutube` space shortcut for this project.
-        defaultProject = "AHUB";
-        projects = {
-          AHUB = {
-            projectType = "classic";
-          };
-        };
-      };
+
+    # Project-specific modules live under
+    # `modules/home/apps/development/jira-cli/projects/`. The AHUB module
+    # injects `spaces.rutube.projects.AHUB`, including its metadata.
+    projects.AHUB.enable = true;
+
+    spaces.rutube = {
+      # Work Jira Server/Data Center with an unscoped, URL-wide PAT.
+      # Private; add these keys to secrets/secrets.yaml:
+      #   jira_work_server
+      #   jira_work_login
+      #   jira_work_token
+      serverSecret = "jira_work_server";
+      loginSecret = "jira_work_login";
+      # One token per space (server/account), shared by its projects.
+      tokenSecret = "jira_work_token";
+      installation = "Local";
+      authType = "bearer";
+      # Optional `jira-rutube` space shortcut for this project.
+      defaultProject = "AHUB";
     };
   };
 

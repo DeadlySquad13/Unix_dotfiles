@@ -43,7 +43,10 @@ in {
       rec {
         config = ~/.config;
         kbd = ~/KnowledgeBase__Notes;
-        projects = ~/Projects;
+        # Must be a string, not a path literal: `lib.ds-omega.get-path` probes
+        # it with `strings.hasPrefix "~/"`, and coercing a path literal there
+        # makes Nix copy the whole `~/Projects` tree into the store.
+        projects = "~/Projects";
 
         # These are used for symlinks and they need to be strings according to
         # our `lib.ds-omega.source` interface.

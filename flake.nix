@@ -121,6 +121,18 @@
   };
 
   outputs = inputs: let
+    # Snowfall injects `namespace` into embedded Home Manager configs via
+    # `_module.args`, which is itself part of `config`. Any module that reads
+    # the namespace while declaring its options (e.g.
+    # `lib.${namespace}.mkIfEnabled`, the jira-cli project modules, or the
+    # older hardcoded `lib.ds-omega` crutches) then recurses during
+    # NixOS/nix-darwin evaluation. Standalone Home Manager is unaffected
+    # because Snowfall passes `namespace` as a real `specialArgs` value there.
+    # Provide it the same way for embedded Home Manager on both system classes.
+    namespaceSpecialArgs = {namespace, ...}: {
+      home-manager.extraSpecialArgs = {inherit namespace;};
+    };
+
     # The flake body. Snowfall Lib already exports `lib`, `nixosModules`,
     # `homeModules`, `darwinModules`, `overlays` and `packages`; the explicit
     # `public` attrset below turns the agent-facing surface into an intentional
@@ -189,6 +201,7 @@
         sops-nix.nixosModules.sops
         # Enable home-manager modules.
         home-manager.nixosModules.home-manager
+        namespaceSpecialArgs
       ];
 
       systems.modules.darwin = with inputs; [
@@ -210,6 +223,7 @@
             ];
           }
         )
+        namespaceSpecialArgs
       ];
 
       inherit (inputs.snowfall-lib.snowfall.internal-lib.system) is-darwin;
